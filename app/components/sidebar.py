@@ -3,7 +3,7 @@
 import streamlit as st
 
 from components import theme
-from config import ASSET_NAMES, ASSETS, LOGO_ICON, LOGO_WORDMARK, USE_MOCK
+from config import ASSET_NAMES, ASSETS, CONTRACT_FILES, LOGO_ICON, LOGO_WORDMARK, simulated_sections
 
 
 def setup(title, icon="🔍", header=True):
@@ -24,10 +24,14 @@ def setup(title, icon="🔍", header=True):
     st.sidebar.caption("CryptoLens · DS 6021 Final Project")
     st.sidebar.caption("Educational project, not financial advice.")
 
-    if USE_MOCK:
+    simulated = simulated_sections()
+    if simulated and len(simulated) == len(set(CONTRACT_FILES.values())):
         st.html('<div class="cl-demo"><b>Demo mode</b> · every number here is simulated mock '
-                'data, not real results. Set <code>CRYPTOLENS_MOCK=0</code> to use the '
-                "team's real files.</div>")
+                "data, not real results. Sections switch to real data as the team's files "
+                "land in the repo.</div>")
+    elif simulated:
+        st.html('<div class="cl-demo"><b>Partly simulated</b> · still using mock data for: '
+                f"{', '.join(simulated)}. Everything else is real.</div>")
 
     if header:
         st.html('<div class="cl-eyebrow">CryptoLens</div>')
