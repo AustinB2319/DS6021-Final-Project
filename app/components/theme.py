@@ -48,6 +48,23 @@ h1 {{ font-size: 2.1rem !important; }}
 .cl-bar > div {{ height: 100%; background: {ORANGE}; }}
 .cl-mono {{ font-family: 'JetBrains Mono', monospace; color: {INK}; }}
 code {{ color: #d4d4d8 !important; background: #222428 !important; }}
+.cl-divider {{ border-top: 1px solid {LINE}; margin: 18px 0 14px; }}
+.cl-quiet {{ color: {GRAY}; }}
+.cl-small {{ font-size: 0.78rem; margin-top: 10px; }}
+.cl-outcome {{ font: 700 1.35rem 'Inter', sans-serif; color: {INK}; margin: 4px 0 2px; }}
+.cl-pill {{ display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem;
+            border: 1px solid {LINE}; color: {GRAY}; }}
+.cl-pill.good {{ border-color: #3a3c42; color: {INK}; background: #1f2024; }}
+.cl-pill.bad {{ border-color: rgba(255,122,26,0.5); color: #ffb27a; background: {ORANGE_SOFT}; }}
+.cl-hero {{ background: linear-gradient(135deg, {ORANGE_SOFT}, {SURFACE} 60%); border: 1px solid {LINE};
+            border-left: 4px solid {ORANGE}; border-radius: 12px; padding: 22px 26px; margin: 4px 0 18px; }}
+.cl-hero-head {{ font: 800 1.55rem 'Inter', sans-serif; color: {INK}; letter-spacing: -0.02em; line-height: 1.25; margin: 6px 0 8px; }}
+.cl-hero-head em {{ color: {ORANGE}; font-style: normal; }}
+.cl-stats {{ display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }}
+.cl-stat {{ flex: 1 1 140px; background: #0f1012; border: 1px solid {LINE}; border-radius: 10px; padding: 12px 14px; }}
+.cl-stat .k {{ color: {GRAY}; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }}
+.cl-stat .v {{ font: 700 1.35rem 'JetBrains Mono', monospace; color: {INK}; margin-top: 4px; }}
+.cl-stat .v.accent {{ color: {ORANGE}; }}
 .cl-demo {{ background: {ORANGE_SOFT}; border: 1px solid rgba(255,122,26,0.35); border-left: 4px solid {ORANGE};
             border-radius: 8px; padding: 10px 14px; color: #ffb27a; font-size: 0.88rem; margin-bottom: 8px; }}
 .cl-demo b {{ color: {ORANGE}; }}
