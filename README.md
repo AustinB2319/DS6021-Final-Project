@@ -161,7 +161,7 @@ python -m src.models.train               # 8. train + evaluate → models/, pred
 Launch the app locally:
  
 ```bash
-streamlit run app/app.py
+streamlit run app/Home.py
 ```
  
 <!-- TODO: confirm script names once the pipeline is built -->

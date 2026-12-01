@@ -30,29 +30,39 @@ p = (preds[(preds["asset"] == asset) & (preds["model"] == model)
            & (preds["feature_set"] == feature_set)]
      .sort_values("date").reset_index(drop=True))
 first_day, last_day = p["date"].min().date(), p["date"].max().date()
+test_dates = p.loc[p["split"] == "test", "date"]
+test_start_day = test_dates.min().date() if len(test_dates) else first_day
 
 # ---- choose the day to show ------------------------------------------------
 st.html('<div class="cl-eyebrow">Choose a day</div>')
 mode = st.radio("Show", ["Latest forecast", "Pick a date", "Jump to a market event"],
                 horizontal=True, label_visibility="collapsed")
+show_train = st.toggle(
+    "Include training period (2021–2024)", value=False, key="show_train",
+    help="By default you can only pick 2025 days, which the model never saw during "
+         "training. Training-period predictions come from walk-forward cross-validation.")
+lo = first_day if show_train else test_start_day
 
 chosen = last_day
 if mode == "Pick a date":
-    chosen = st.date_input("Date", value=last_day, min_value=first_day, max_value=last_day,
-                           help="See what the model predicted on any day from 2021 to 2025.")
+    chosen = st.date_input("Date", value=last_day, min_value=lo, max_value=last_day,
+                           help="See what the model predicted on any available day.")
 elif mode == "Jump to a market event":
     events = loaders.events()
+    # Forecast from the day BEFORE each event, so it only uses information available then
     ev = (events[events["asset"].isin([asset, "all"])
-                 & events["date"].dt.date.between(first_day, last_day)].sort_values("date")
-          if events is not None else pd.DataFrame())
+                 & (events["date"] - pd.Timedelta(days=1)).dt.date.between(lo, last_day)]
+          .sort_values("date") if events is not None else pd.DataFrame())
     if ev.empty:
-        st.info("No events for this asset yet. They come from `events.csv`.")
+        st.info("No events in this period for this asset. Turn on the training period above, "
+                "or check `events.csv`." if not show_train else
+                "No events for this asset yet. They come from `events.csv`.")
     else:
         label = st.selectbox("Event", ev.index, key="event_pick",
                              format_func=lambda i: f"{ev.at[i, 'date']:%b %d, %Y} · {ev.at[i, 'title']}")
-        chosen = ev.at[label, "date"].date()
-        st.caption("Shows the model's call on the day the event happened: did it see "
-                   "the volatile week coming?")
+        chosen = (ev.at[label, "date"] - pd.Timedelta(days=1)).date()
+        st.caption("Shows the forecast from the day before the event, using only data "
+                   "available then: did the model see the volatile week coming?")
 
 row = p[p["date"].dt.date <= chosen].iloc[-1]
 prob = row["prob_high_vol"]
@@ -100,6 +110,10 @@ with left:
     </div>""")
     st.caption(f"Model: {MODEL_NAMES.get(model, model)}. \"High\" means 7-day realized "
                "volatility above this asset's 75th percentile (2021–2024).")
+    if not in_test:
+        st.caption("⚠ Training-period predictions are only trustworthy because each one "
+                   "comes from a model trained on earlier data (walk-forward cross-validation). "
+                   "2025 predictions are fully out-of-sample.")
 
 with right:
     test_start = p.loc[p["split"] == "test", "date"].min()
@@ -121,7 +135,7 @@ with right:
                              marker=dict(size=11, color="#ff7a1a",
                                          line=dict(width=2, color="#e7e7e9"))))
     # Zoom to the months around the selected day; double-click the chart to see 2021–2025
-    x0 = max(row["date"] - pd.Timedelta(days=150), p["date"].min())
+    x0 = max(row["date"] - pd.Timedelta(days=150), pd.Timestamp(lo))
     x1 = min(row["date"] + pd.Timedelta(days=60), p["date"].max())
     fig.update_layout(title="Predicted risk vs. what happened", height=420,
                       xaxis=dict(range=[x0, x1]),
