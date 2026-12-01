@@ -1,5 +1,10 @@
-"""The final model's 7-day volatility risk call, with its DataFacts panel."""
+"""
+The final model's 7-day volatility risk call, with its DataFacts panel.
+Users can look up any day (or jump to a market event) to see what the model
+predicted and what actually happened the following week.
+"""
 
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -19,12 +24,61 @@ model = final["model"]
 # Assets without on-chain data fall back to the market-only version of the final model
 feature_set = final["feature_set"] if asset in ONCHAIN_ASSETS else "market"
 entry = loaders.model_entry(model, feature_set)
+threshold = metrics["decision_threshold"]
 
-p = preds[(preds["asset"] == asset) & (preds["model"] == model)
-          & (preds["feature_set"] == feature_set)].sort_values("date")
-latest = p.iloc[-1]
-prob, threshold = latest["prob_high_vol"], metrics["decision_threshold"]
+p = (preds[(preds["asset"] == asset) & (preds["model"] == model)
+           & (preds["feature_set"] == feature_set)]
+     .sort_values("date").reset_index(drop=True))
+first_day, last_day = p["date"].min().date(), p["date"].max().date()
+
+# ---- choose the day to show ------------------------------------------------
+st.html('<div class="cl-eyebrow">Choose a day</div>')
+mode = st.radio("Show", ["Latest forecast", "Pick a date", "Jump to a market event"],
+                horizontal=True, label_visibility="collapsed")
+
+chosen = last_day
+if mode == "Pick a date":
+    chosen = st.date_input("Date", value=last_day, min_value=first_day, max_value=last_day,
+                           help="See what the model predicted on any day from 2021 to 2025.")
+elif mode == "Jump to a market event":
+    events = loaders.events()
+    ev = (events[events["asset"].isin([asset, "all"])
+                 & events["date"].dt.date.between(first_day, last_day)].sort_values("date")
+          if events is not None else pd.DataFrame())
+    if ev.empty:
+        st.info("No events for this asset yet. They come from `events.csv`.")
+    else:
+        label = st.selectbox("Event", ev.index, key="event_pick",
+                             format_func=lambda i: f"{ev.at[i, 'date']:%b %d, %Y} · {ev.at[i, 'title']}")
+        chosen = ev.at[label, "date"].date()
+        st.caption("Shows the model's call on the day the event happened: did it see "
+                   "the volatile week coming?")
+
+row = p[p["date"].dt.date <= chosen].iloc[-1]
+prob = row["prob_high_vol"]
 is_high = prob >= threshold
+in_test = row["split"] == "test"
+
+# ---- what actually happened -------------------------------------------------
+if pd.isna(row["actual"]):
+    outcome, verdict, vcls = "Not known yet", "Fewer than 7 days of data after this date", ""
+else:
+    was_high = int(row["actual"]) == 1
+    outcome = "High-volatility week" if was_high else "Normal week"
+    verdict, vcls = {(True, True): ("Correct: flagged a week that turned volatile", "good"),
+                     (False, False): ("Correct: called a normal week", "good"),
+                     (True, False): ("False alarm: flagged, but the week was normal", "bad"),
+                     (False, True): ("Missed: the week turned volatile", "bad")}[(is_high, was_high)]
+
+feats = loaders.features()
+realized = None
+if feats is not None:
+    match = feats[(feats["asset"] == asset) & (feats["date"] == row["date"])]
+    if len(match) and pd.notna(match.iloc[0]["fwd_vol_7d"]):
+        realized = match.iloc[0]["fwd_vol_7d"]
+
+period = ("Out-of-sample: 2025 test period" if in_test
+          else "Training period: cross-validated prediction")
 
 left, right = st.columns([1, 2])
 with left:
@@ -33,29 +87,53 @@ with left:
     <div class="cl-card {cls}">
       <div class="cl-eyebrow">{ASSET_NAMES[asset]} · 7-day risk forecast</div>
       <div class="cl-big {cls}">{"High volatility" if is_high else "Normal volatility"}</div>
-      <div class="cl-sub">For the week after {latest['date']:%b %d, %Y}</div>
+      <div class="cl-sub">For the week after {row['date']:%b %d, %Y}</div>
       <div class="cl-bar"><div style="width:{prob:.0%}"></div></div>
       <div class="cl-sub"><span class="cl-mono">{prob:.0%}</span> probability of a high-volatility week
         · flagged at ≥ {threshold:.0%}</div>
+      <div class="cl-divider"></div>
+      <div class="cl-eyebrow cl-quiet">What actually happened</div>
+      <div class="cl-outcome">{outcome}</div>
+      {f'<div class="cl-sub">Realized volatility: <span class="cl-mono">{realized:.0%}</span> annualized</div>' if realized is not None else ''}
+      <div class="cl-pill {vcls}">{verdict}</div>
+      <div class="cl-sub cl-small">{period}</div>
     </div>""")
     st.caption(f"Model: {MODEL_NAMES.get(model, model)}. \"High\" means 7-day realized "
                "volatility above this asset's 75th percentile (2021–2024).")
 
 with right:
-    test = p[p["split"] == "test"]
+    test_start = p.loc[p["split"] == "test", "date"].min()
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=test["date"], y=test["prob_high_vol"], name="Predicted probability",
-                             line=dict(width=1.5, color="#ff7a1a"),
+    fig.add_trace(go.Scatter(x=p["date"], y=p["prob_high_vol"], name="Predicted probability",
+                             line=dict(width=1.2, color="#ff7a1a"),
                              fill="tozeroy", fillcolor="rgba(255,122,26,0.08)"))
-    hits = test[test["actual"] == 1]
-    fig.add_trace(go.Scatter(x=hits["date"], y=[1.02] * len(hits), mode="markers",
+    hits = p[p["actual"] == 1]
+    fig.add_trace(go.Scatter(x=hits["date"], y=[1.03] * len(hits), mode="markers",
                              name="Actual high-vol week",
-                             marker=dict(symbol="line-ns-open", size=8, color="#c9cacf")))
-    fig.add_hline(y=threshold, line_dash="dot", line_color="#5c5f66", annotation_text="threshold",
-                  annotation_position="bottom right")
-    fig.update_layout(title="2025 test period: predicted risk vs. what happened", height=360,
-                      yaxis=dict(range=[0, 1.06], tickformat=".0%"), margin=dict(t=50, b=10),
+                             marker=dict(symbol="line-ns-open", size=7, color="#c9cacf")))
+    fig.add_hline(y=threshold, line_dash="dot", line_color="#5c5f66")
+    if pd.notna(test_start):
+        fig.add_vrect(x0=test_start, x1=p["date"].max(), fillcolor="rgba(255,255,255,0.04)",
+                      line_width=0, annotation_text="2025 test", annotation_position="top left",
+                      annotation_font_color="#9a9ca3")
+    fig.add_vline(x=row["date"], line_color="#e7e7e9", line_width=1.5)
+    fig.add_trace(go.Scatter(x=[row["date"]], y=[prob], mode="markers", name="Selected day",
+                             marker=dict(size=11, color="#ff7a1a",
+                                         line=dict(width=2, color="#e7e7e9"))))
+    # Zoom to the months around the selected day; double-click the chart to see 2021–2025
+    x0 = max(row["date"] - pd.Timedelta(days=150), p["date"].min())
+    x1 = min(row["date"] + pd.Timedelta(days=60), p["date"].max())
+    fig.update_layout(title="Predicted risk vs. what happened", height=420,
+                      xaxis=dict(range=[x0, x1]),
+                      yaxis=dict(range=[0, 1.08], tickformat=".0%"), margin=dict(t=50, b=10),
                       hovermode="x unified", legend=dict(orientation="h"))
     st.plotly_chart(fig, width="stretch")
+    st.caption("Zoomed to the months around the selected day. Double-click the chart "
+               "to see all of 2021–2025.")
 
-datafacts.render(asset, entry, metrics, data_through=latest["date"], prob=prob)
+    dl = p[["date", "asset", "split", "model", "feature_set", "prob_high_vol", "pred", "actual"]]
+    st.download_button("Download this asset's predictions (CSV)",
+                       dl.assign(date=dl["date"].dt.strftime("%Y-%m-%d")).to_csv(index=False),
+                       file_name=f"cryptolens_{asset}_predictions.csv", mime="text/csv")
+
+datafacts.render(asset, entry, metrics, data_through=row["date"], prob=prob)

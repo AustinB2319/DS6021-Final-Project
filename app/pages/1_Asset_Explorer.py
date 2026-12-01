@@ -62,3 +62,11 @@ if events is not None:
                      hide_index=True, width="stretch",
                      column_config={"date": st.column_config.DateColumn("Date"),
                                     "source_url": st.column_config.LinkColumn("Source")})
+
+# ---- download the data behind these charts
+out = m[["date", "asset", "open", "high", "low", "close", "volume"]].copy()
+if feats is not None:
+    out = out.merge(f[["date", "mkt_vol_7d", "mkt_vol_30d"]], on="date", how="left")
+out["date"] = out["date"].dt.strftime("%Y-%m-%d")
+st.download_button("Download this data (CSV)", out.to_csv(index=False),
+                   file_name=f"cryptolens_{asset}_{start}_{end}.csv", mime="text/csv")
