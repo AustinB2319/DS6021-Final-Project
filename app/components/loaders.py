@@ -67,7 +67,7 @@ def regime_palette(regimes_df):
     if all(str(n).lower() in REGIME_COLORS for n in order):
         return {n: REGIME_COLORS[str(n).lower()] for n in order}
     ramp = REGIME_RAMP[: max(len(order) - 1, 0)]
-    return {n: (ramp[i] if i < len(order) - 1 else "#ff7a1a") for i, n in enumerate(order)}
+    return {n: (ramp[i] if i < len(order) - 1 else "#ea580c") for i, n in enumerate(order)}
 
 
 def model_entry(model, feature_set):

@@ -23,33 +23,33 @@ m = m[(m["date"].dt.date >= start) & (m["date"].dt.date <= end)]
 
 # ---- price with event markers
 fig = go.Figure(go.Scatter(x=m["date"], y=m["close"], mode="lines", name="Close",
-                           line=dict(width=1.5, color="#d4d4d8")))
+                           line=dict(width=1.5, color="#3f3f46")))
 if events is not None:
     ev = events[events["asset"].isin([asset, "all"])
                 & (events["date"].dt.date >= start) & (events["date"].dt.date <= end)]
     ev = ev.merge(m[["date", "close"]], on="date", how="inner")
     fig.add_trace(go.Scatter(
         x=ev["date"], y=ev["close"], mode="markers", name="Event",
-        marker=dict(symbol="diamond", size=11, color="#ff7a1a", line=dict(width=1.5, color="#0b0b0c")),
+        marker=dict(symbol="diamond", size=11, color="#ea580c", line=dict(width=1.5, color="#ffffff")),
         customdata=ev[["title", "event_type"]],
         hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]}<br>%{x|%b %d, %Y}<extra></extra>"))
 fig.update_layout(title=f"{ASSET_NAMES[asset]} daily close (USDT)", height=420,
                   yaxis_type="log" if st.toggle("Log scale", value=True) else "linear",
                   margin=dict(t=50, b=10), hovermode="x unified", legend=dict(orientation="h"))
-st.plotly_chart(fig, width="stretch")
+st.plotly_chart(fig, width="stretch", theme=None)
 
 # ---- volatility
 if feats is not None:
     f = feats[(feats["asset"] == asset) & (feats["date"].dt.date >= start)
               & (feats["date"].dt.date <= end)].sort_values("date")
     vol = go.Figure()
-    vol.add_trace(go.Scatter(x=f["date"], y=f["mkt_vol_30d"], name="30-day", line=dict(width=1.8, color="#ff7a1a")))
+    vol.add_trace(go.Scatter(x=f["date"], y=f["mkt_vol_30d"], name="30-day", line=dict(width=1.8, color="#ea580c")))
     if st.toggle("Show 7-day volatility", value=False):
         vol.add_trace(go.Scatter(x=f["date"], y=f["mkt_vol_7d"], name="7-day",
-                                 line=dict(width=1, color="#5c5f66")))
+                                 line=dict(width=1, color="#a1a1aa")))
     vol.update_layout(title="Realized volatility (annualized)", height=300, yaxis_tickformat=".0%",
                       margin=dict(t=50, b=10), hovermode="x unified", legend=dict(orientation="h"))
-    st.plotly_chart(vol, width="stretch")
+    st.plotly_chart(vol, width="stretch", theme=None)
 else:
     loaders.missing_notice("features.csv", "Aeden")
 

@@ -119,21 +119,21 @@ with right:
     test_start = p.loc[p["split"] == "test", "date"].min()
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=p["date"], y=p["prob_high_vol"], name="Predicted probability",
-                             line=dict(width=1.2, color="#ff7a1a"),
-                             fill="tozeroy", fillcolor="rgba(255,122,26,0.08)"))
+                             line=dict(width=1.2, color="#ea580c"),
+                             fill="tozeroy", fillcolor="rgba(234,88,12,0.10)"))
     hits = p[p["actual"] == 1]
     fig.add_trace(go.Scatter(x=hits["date"], y=[1.03] * len(hits), mode="markers",
                              name="Actual high-vol week",
-                             marker=dict(symbol="line-ns-open", size=7, color="#c9cacf")))
-    fig.add_hline(y=threshold, line_dash="dot", line_color="#5c5f66")
+                             marker=dict(symbol="line-ns-open", size=7, color="#52525b")))
+    fig.add_hline(y=threshold, line_dash="dot", line_color="#71717a")
     if pd.notna(test_start):
-        fig.add_vrect(x0=test_start, x1=p["date"].max(), fillcolor="rgba(255,255,255,0.04)",
+        fig.add_vrect(x0=test_start, x1=p["date"].max(), fillcolor="rgba(24,24,27,0.05)",
                       line_width=0, annotation_text="2025 test", annotation_position="top left",
-                      annotation_font_color="#9a9ca3")
-    fig.add_vline(x=row["date"], line_color="#e7e7e9", line_width=1.5)
+                      annotation_font_color="#71717a")
+    fig.add_vline(x=row["date"], line_color="#18181b", line_width=1.5)
     fig.add_trace(go.Scatter(x=[row["date"]], y=[prob], mode="markers", name="Selected day",
-                             marker=dict(size=11, color="#ff7a1a",
-                                         line=dict(width=2, color="#e7e7e9"))))
+                             marker=dict(size=11, color="#ea580c",
+                                         line=dict(width=2, color="#18181b"))))
     # Zoom to the months around the selected day; double-click the chart to see 2021–2025
     x0 = max(row["date"] - pd.Timedelta(days=150), pd.Timestamp(lo))
     x1 = min(row["date"] + pd.Timedelta(days=60), p["date"].max())
@@ -141,7 +141,7 @@ with right:
                       xaxis=dict(range=[x0, x1]),
                       yaxis=dict(range=[0, 1.08], tickformat=".0%"), margin=dict(t=50, b=10),
                       hovermode="x unified", legend=dict(orientation="h"))
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", theme=None)
     st.caption("Zoomed to the months around the selected day. Double-click the chart "
                "to see all of 2021–2025.")
 
