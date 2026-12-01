@@ -4,17 +4,21 @@ import streamlit as st
 
 from components import loaders
 from components.sidebar import setup
-from config import ASSET_NAMES, FEATURE_SET_NAMES, MODEL_NAMES
+from config import ASSET_NAMES, FEATURE_SET_NAMES, LOGO_FULL, MODEL_NAMES
 
-asset = setup("CryptoLens", icon="🔍")
+asset = setup("Home", header=not LOGO_FULL.exists())
 
-st.markdown(
-    "**Predicting 7-day cryptocurrency volatility risk and market regimes, "
-    "with transparent DataFacts behind every prediction.**\n\n"
-    "Rather than forecasting prices, CryptoLens asks a narrower question: *is this asset "
-    "likely to enter a high-volatility week?* It also asks whether blockchain activity "
-    "improves that prediction beyond market data alone."
-)
+intro = ("**Predicting 7-day cryptocurrency volatility risk and market regimes, "
+         "with transparent DataFacts behind every prediction.**\n\n"
+         "Rather than forecasting prices, CryptoLens asks a narrower question: *is this asset "
+         "likely to enter a high-volatility week?* It also asks whether blockchain activity "
+         "improves that prediction beyond market data alone.")
+if LOGO_FULL.exists():
+    logo_col, text_col = st.columns([1, 2.2], vertical_alignment="center")
+    logo_col.image(str(LOGO_FULL), width="stretch")
+    text_col.markdown(intro)
+else:
+    st.markdown(intro)
 
 master, preds, regimes, metrics = (loaders.master(), loaders.predictions(),
                                    loaders.regimes(), loaders.metrics())

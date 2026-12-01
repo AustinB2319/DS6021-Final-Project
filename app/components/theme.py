@@ -68,6 +68,8 @@ code {{ color: #d4d4d8 !important; background: #222428 !important; }}
 .cl-demo {{ background: {ORANGE_SOFT}; border: 1px solid rgba(255,122,26,0.35); border-left: 4px solid {ORANGE};
             border-radius: 8px; padding: 10px 14px; color: #ffb27a; font-size: 0.88rem; margin-bottom: 8px; }}
 .cl-demo b {{ color: {ORANGE}; }}
+[data-testid="stSidebarHeader"] img[data-testid="stLogo"] {{ height: 3.4rem; max-width: 100%; }}
+[data-testid="stSidebarHeader"] {{ padding-top: 1.4rem; margin-bottom: 0.4rem; }}
 /* DataFacts: a nutrition label, inverted for dark mode */
 .df-label {{ border: 2px solid {INK}; border-radius: 4px; padding: 14px 18px 10px; background: #0b0b0c; }}
 .df-title {{ font: 800 2rem 'Inter', sans-serif; color: {INK}; letter-spacing: -0.02em; line-height: 1; }}
