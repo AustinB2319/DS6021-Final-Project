@@ -41,7 +41,7 @@ else:
     if master is not None:
         df = r.merge(master[["date", "asset", "close"]], on=["date", "asset"])
         fig = go.Figure(go.Scatter(x=df["date"], y=df["close"], mode="lines", showlegend=False,
-                                   line=dict(width=1, color="rgba(128,128,128,0.4)"),
+                                   line=dict(width=1, color="rgba(63,63,70,0.35)"),
                                    hoverinfo="skip"))
         for name, color in palette.items():
             part = df[df["regime_name"] == name]
@@ -49,7 +49,7 @@ else:
                                      name=labels[name], marker=dict(size=4, color=color)))
         fig.update_layout(title="Price colored by regime", height=380, yaxis_type="log",
                           margin=dict(t=50, b=10), legend=dict(orientation="h"))
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, width="stretch", theme=None)
 
 left, right = st.columns(2)
 with left:
@@ -62,18 +62,18 @@ with left:
                      labels={"pc1": "PC1", "pc2": "PC2"})
     fig.update_traces(marker_size=4)
     fig.update_layout(height=380, margin=dict(t=50, b=10))
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", theme=None)
 with right:
     if pca is not None:
         fig = px.bar(pca, x="component", y="explained_variance", text_auto=".0%",
                      title="Variance explained by each component (training data)",
                      labels={"component": "", "explained_variance": "Share of variance"})
-        fig.update_traces(marker_color="#5c5f66")
+        fig.update_traces(marker_color="#a1a1aa")
         fig.add_scatter(x=pca["component"], y=pca["cumulative_variance"], name="Cumulative",
-                        mode="lines+markers", line=dict(color="#ff7a1a"))
+                        mode="lines+markers", line=dict(color="#ea580c"))
         fig.update_layout(height=380, yaxis_tickformat=".0%", margin=dict(t=50, b=10),
                           showlegend=False)
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, width="stretch", theme=None)
 
 if profiles is not None:
     st.subheader("What each regime looks like")

@@ -38,10 +38,10 @@ col = f"{metric} (test)"
 fig = px.bar(table, x="Model", y=col, color="Feature set", barmode="group", text_auto=".2f",
              category_orders={"Model": [MODEL_NAMES[k] for k in MODEL_NAMES]},
              title=f"{METRIC_LABELS[metric]} on the 2025 test set",
-             color_discrete_map={"Market only": "#5c5f66", "Market + on-chain": "#ff7a1a"})
+             color_discrete_map={"Market only": "#a1a1aa", "Market + on-chain": "#ea580c"})
 fig.update_layout(height=400, yaxis_range=[0, 1], margin=dict(t=50, b=10),
                   legend=dict(orientation="h", y=-0.15))
-st.plotly_chart(fig, width="stretch")
+st.plotly_chart(fig, width="stretch", theme=None)
 
 st.caption("The market + on-chain models cover BTC, ETH and XRP only; free on-chain data "
            "doesn't exist for SOL. Compare the two feature sets on the same assets "
@@ -122,18 +122,18 @@ with left:
     heat = go.Figure(go.Heatmap(
         z=[[0, 1], [1, 0]], x=["Predicted normal", "Predicted high"],
         y=["Actually normal", "Actually high"], zmin=0, zmax=1,
-        text=text, texttemplate="%{text}", textfont=dict(size=14, color="#e7e7e9"),
-        colorscale=[[0, "#1f2024"], [1, "rgba(255,122,26,0.28)"]], showscale=False,
+        text=text, texttemplate="%{text}", textfont=dict(size=14, color="#18181b"),
+        colorscale=[[0, "#e4e4e7"], [1, "rgba(234,88,12,0.30)"]], showscale=False,
         hoverinfo="skip", xgap=3, ygap=3))
     heat.update_layout(title=f"Confusion matrix at threshold {t:.2f}", height=380,
                        margin=dict(t=50, b=10), xaxis=dict(showgrid=False),
                        yaxis=dict(autorange="reversed", showgrid=False))
-    st.plotly_chart(heat, width="stretch")
+    st.plotly_chart(heat, width="stretch", theme=None)
 
 with right:
     roc = go.Figure()
     roc.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name="Random guessing",
-                             line=dict(dash="dot", color="#5c5f66", width=1)))
+                             line=dict(dash="dot", color="#a1a1aa", width=1)))
     for m in models_available:
         g = test[(test["model"] == m) & (test["feature_set"] == feature_set)]
         if g.empty:
@@ -143,16 +143,16 @@ with right:
         chosen = m == model
         roc.add_trace(go.Scatter(x=fpr, y=tpr, mode="lines", name=f"{MODEL_NAMES[m]} ({auc:.2f})",
                                  line=dict(width=2.5 if chosen else 1.2,
-                                           color="#ff7a1a" if chosen else "#6b6e75")))
+                                           color="#ea580c" if chosen else "#a1a1aa")))
     fpr_t = fp / (fp + tn) if fp + tn else 0.0
     roc.add_trace(go.Scatter(x=[fpr_t], y=[recall], mode="markers", name=f"Threshold {t:.2f}",
-                             marker=dict(size=12, color="#ff7a1a", line=dict(width=2, color="#e7e7e9"))))
+                             marker=dict(size=12, color="#ea580c", line=dict(width=2, color="#18181b"))))
     roc.update_layout(title=f"ROC curves · {FEATURE_SET_NAMES.get(feature_set, feature_set)}",
                       height=380, margin=dict(t=50, b=10),
                       xaxis=dict(title="False alarm rate", range=[0, 1], tickformat=".0%"),
                       yaxis=dict(title="Recall (volatile weeks caught)", range=[0, 1.02], tickformat=".0%"),
-                      legend=dict(font=dict(size=10), x=0.42, y=0.05, bgcolor="rgba(11,11,12,0.6)"))
-    st.plotly_chart(roc, width="stretch")
+                      legend=dict(font=dict(size=10), x=0.42, y=0.05, bgcolor="rgba(244,244,245,0.9)"))
+    st.plotly_chart(roc, width="stretch", theme=None)
 
 st.caption("The dot on the ROC curve is where the chosen threshold puts this model. "
            "Area under the curve (in the legend) measures ranking quality regardless of threshold.")

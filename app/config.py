@@ -53,9 +53,9 @@ ASSET_NAMES = {"btc": "Bitcoin (BTC)", "eth": "Ethereum (ETH)",
                "xrp": "XRP", "sol": "Solana (SOL)"}
 ONCHAIN_ASSETS = ["btc", "eth", "xrp"]          # Coin Metrics Community has no SOL
 
-REGIME_COLORS = {"calm": "#5c5f66", "normal": "#c9cacf", "stressed": "#ff7a1a"}
+REGIME_COLORS = {"calm": "#a1a1aa", "normal": "#52525b", "stressed": "#ea580c"}
 # For any other regime names: grays from lowest regime_id up, orange for the highest
-REGIME_RAMP = ["#5c5f66", "#c9cacf", "#a1a1aa", "#8d8f96", "#e7e7e9"]
+REGIME_RAMP = ["#a1a1aa", "#52525b", "#71717a", "#3f3f46", "#d4d4d8"]
 FEATURE_SET_NAMES = {"market": "Market only", "market_onchain": "Market + on-chain"}
 MODEL_NAMES = {"baseline": "Naive baseline", "logistic": "Logistic regression",
                "knn": "KNN", "tree": "Classification tree", "ensemble": "Tree ensemble"}
