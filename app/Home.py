@@ -82,7 +82,11 @@ if preds is not None and metrics is not None:
 
 if regimes is not None:
     r = regimes[regimes["asset"] == asset].sort_values("date")
-    c3.metric("Current market regime", r.iloc[-1]["regime_name"].title())
+    if len(r):
+        c3.metric("Current market regime", loaders.regime_label(r.iloc[-1]["regime_name"]))
+    else:
+        c3.metric("Current market regime", "n/a",
+                  help="Regimes are built from on-chain data, which isn't available for this asset.")
 
 st.divider()
 st.markdown(

@@ -7,7 +7,7 @@ typed by hand, so it stays accurate as models and data change.
 
 import streamlit as st
 
-from config import FEATURE_SET_NAMES, MODEL_NAMES, ONCHAIN_ASSETS, USE_MOCK
+from config import FEATURE_SET_NAMES, MODEL_NAMES, ONCHAIN_ASSETS
 
 SOURCES = [
     ("Binance Public Data", "Daily OHLCV, trades, taker volume", "https://data.binance.vision"),
@@ -34,7 +34,7 @@ def _metric_row(scores, label):
 def render(asset, entry, metrics, data_through, prob=None):
     """Nutrition-label style panel; every value comes from metrics.json and config."""
     warnings = []
-    if USE_MOCK or metrics.get("is_mock"):
+    if metrics.get("is_mock"):
         warnings.append("Simulated demo data: scores are placeholders")
     if asset not in ONCHAIN_ASSETS:
         warnings.append("No free on-chain data for this asset: market features only")
