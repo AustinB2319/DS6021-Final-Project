@@ -32,11 +32,6 @@ Outputs
     data/processed/regime_cluster_selection.csv        k vs. inertia / silhouette
     data/processed/pca_loadings.csv                    feature loadings per component
     models/regimes_pipeline.joblib                     fitted scaler + PCA + K-means
-
-Original analysis: Shawn. Script port: Austin.
-# [AI-GENERATED] Tool: Claude | Log: ai/logs/austin.md (2026-12-01) | Reviewed by: Austin
-# Validation: results checked against the numbers recorded in Shawn's notebook
-#             (printed at the end of every run)
 """
 
 import argparse
