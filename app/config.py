@@ -18,6 +18,11 @@ PROCESSED = DATA / "processed"
 EXTERNAL = DATA / "external"
 MODELS = ROOT / "models"
 
+ASSET_DIR = Path(__file__).resolve().parent / "assets"
+LOGO_FULL = ASSET_DIR / "logo_full.png"
+LOGO_WORDMARK = ASSET_DIR / "logo_wordmark.png"
+LOGO_ICON = ASSET_DIR / "logo_icon.png"
+
 ASSETS = ["btc", "eth", "xrp", "sol"]
 ASSET_NAMES = {"btc": "Bitcoin (BTC)", "eth": "Ethereum (ETH)",
                "xrp": "XRP", "sol": "Solana (SOL)"}

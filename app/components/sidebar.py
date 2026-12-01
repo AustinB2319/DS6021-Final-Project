@@ -3,13 +3,17 @@
 import streamlit as st
 
 from components import theme
-from config import ASSET_NAMES, ASSETS, USE_MOCK
+from config import ASSET_NAMES, ASSETS, LOGO_ICON, LOGO_WORDMARK, USE_MOCK
 
 
-def setup(title, icon="🔍"):
-    """Call first on every page. Returns the selected asset code."""
-    st.set_page_config(page_title=f"{title} · CryptoLens", page_icon=icon, layout="wide")
+def setup(title, icon="🔍", header=True):
+    """Call first on every page. Returns the selected asset code.
+    header=False skips the page title (the Home page shows the full logo instead)."""
+    favicon = str(LOGO_ICON) if LOGO_ICON.exists() else icon
+    st.set_page_config(page_title=f"{title} · CryptoLens", page_icon=favicon, layout="wide")
     theme.apply()
+    if LOGO_WORDMARK.exists():
+        st.logo(str(LOGO_WORDMARK), icon_image=str(LOGO_ICON), size="large")
 
     # Remember the asset across pages (widget state alone resets when you switch pages)
     current = st.session_state.get("asset", "btc")
@@ -25,6 +29,7 @@ def setup(title, icon="🔍"):
                 'data, not real results. Set <code>CRYPTOLENS_MOCK=0</code> to use the '
                 "team's real files.</div>")
 
-    st.html('<div class="cl-eyebrow">CryptoLens</div>')
-    st.title(title)
+    if header:
+        st.html('<div class="cl-eyebrow">CryptoLens</div>')
+        st.title(title)
     return st.session_state["asset"]
