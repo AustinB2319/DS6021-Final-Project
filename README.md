@@ -193,7 +193,7 @@ The percentile thresholds are computed on the **2021–2024 training data only**
 | Baseline | Naive persistence: next week = last week (forecast), or "high" if last week was already above the threshold (classification) |
 | Time series (volatility forecast) | Moving average (30 days), exponential smoothing (EWMA), ARIMA, **HAR** (regression on 1/7/30-day volatility), HAR + on-chain |
 | Supervised classification | **Logistic regression** (L1/L2 penalty and strength tuned by CV log loss), classification tree (depth and leaf size tuned by CV ROC-AUC) |
-| Unsupervised (Shawn) | PCA on six on-chain activity features keeps 4 components (87% of variance); K-means with k = 2 (best silhouette score among k = 2–6) gives **Lower** and **Elevated on-chain activity** regimes |
+| Unsupervised | PCA on six on-chain activity features keeps 4 components (87% of variance); K-means with k = 2 (best silhouette score among k = 2–6) gives **Lower** and **Elevated on-chain activity** regimes |
  
 For the app, the HAR forecast is also turned into a probability of a high-volatility week, so it can be compared with the classifiers.
  
