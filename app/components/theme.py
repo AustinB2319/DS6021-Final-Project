@@ -16,17 +16,31 @@ GRAY_DARK = "#5c5f66"
 LINE = "#2a2c31"
 SURFACE = "#17181b"
 
+# Charts sit on light cards for readability (and projectors); the page stays dark.
+# Chart colors are tuned for the light card: dark text, light grids, a deeper orange.
+CHART_BG = "#f4f4f5"
+CHART_INK = "#18181b"        # titles, emphasis
+CHART_TEXT = "#52525b"       # axis labels, legend
+CHART_GRID = "#e2e2e6"
+CHART_AXIS = "#c4c4ca"
+CHART_ORANGE = "#ea580c"     # orange with enough contrast on the light card
+CHART_ORANGE_SOFT = "rgba(234,88,12,0.10)"
+CHART_GRAY = "#a1a1aa"       # secondary series
+CHART_GRAY_DARK = "#71717a"  # reference lines, muted marks
+CHART_LINE = "#3f3f46"       # neutral main line (e.g. price)
+
 pio.templates["cryptolens"] = go.layout.Template(layout=dict(
-    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(family="Inter, sans-serif", color=GRAY, size=12),
-    title=dict(font=dict(color=INK, size=15)),
-    colorway=[ORANGE, "#d4d4d8", GRAY_DARK, "#a1a1aa"],
-    xaxis=dict(gridcolor=LINE, linecolor=LINE, zerolinecolor=LINE),
-    yaxis=dict(gridcolor=LINE, linecolor=LINE, zerolinecolor=LINE),
-    hoverlabel=dict(bgcolor=SURFACE, bordercolor=LINE, font=dict(color=INK)),
-    legend=dict(bgcolor="rgba(0,0,0,0)"),
+    paper_bgcolor=CHART_BG, plot_bgcolor=CHART_BG,
+    font=dict(family="Inter, sans-serif", color=CHART_TEXT, size=12),
+    title=dict(font=dict(color=CHART_INK, size=15)),
+    colorway=[CHART_ORANGE, CHART_LINE, CHART_GRAY, CHART_GRAY_DARK],
+    xaxis=dict(gridcolor=CHART_GRID, linecolor=CHART_AXIS, zerolinecolor=CHART_AXIS),
+    yaxis=dict(gridcolor=CHART_GRID, linecolor=CHART_AXIS, zerolinecolor=CHART_AXIS),
+    hoverlabel=dict(bgcolor="#ffffff", bordercolor=CHART_AXIS, font=dict(color=CHART_INK)),
+    legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=CHART_TEXT)),
+    margin=dict(l=16, r=16),
 ))
-pio.templates.default = "plotly_dark+cryptolens"
+pio.templates.default = "plotly_white+cryptolens"
 
 CSS = f"""
 <style>
@@ -48,9 +62,29 @@ h1 {{ font-size: 2.1rem !important; }}
 .cl-bar > div {{ height: 100%; background: {ORANGE}; }}
 .cl-mono {{ font-family: 'JetBrains Mono', monospace; color: {INK}; }}
 code {{ color: #d4d4d8 !important; background: #222428 !important; }}
+.cl-divider {{ border-top: 1px solid {LINE}; margin: 18px 0 14px; }}
+.cl-quiet {{ color: {GRAY}; }}
+.cl-small {{ font-size: 0.78rem; margin-top: 10px; }}
+.cl-outcome {{ font: 700 1.35rem 'Inter', sans-serif; color: {INK}; margin: 4px 0 2px; }}
+.cl-pill {{ display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem;
+            border: 1px solid {LINE}; color: {GRAY}; }}
+.cl-pill.good {{ border-color: #3a3c42; color: {INK}; background: #1f2024; }}
+.cl-pill.bad {{ border-color: rgba(255,122,26,0.5); color: #ffb27a; background: {ORANGE_SOFT}; }}
+.cl-hero {{ background: linear-gradient(135deg, {ORANGE_SOFT}, {SURFACE} 60%); border: 1px solid {LINE};
+            border-left: 4px solid {ORANGE}; border-radius: 12px; padding: 22px 26px; margin: 4px 0 18px; }}
+.cl-hero-head {{ font: 800 1.55rem 'Inter', sans-serif; color: {INK}; letter-spacing: -0.02em; line-height: 1.25; margin: 6px 0 8px; }}
+.cl-hero-head em {{ color: {ORANGE}; font-style: normal; }}
+.cl-stats {{ display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }}
+.cl-stat {{ flex: 1 1 140px; background: #0f1012; border: 1px solid {LINE}; border-radius: 10px; padding: 12px 14px; }}
+.cl-stat .k {{ color: {GRAY}; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }}
+.cl-stat .v {{ font: 700 1.35rem 'JetBrains Mono', monospace; color: {INK}; margin-top: 4px; }}
+.cl-stat .v.accent {{ color: {ORANGE}; }}
 .cl-demo {{ background: {ORANGE_SOFT}; border: 1px solid rgba(255,122,26,0.35); border-left: 4px solid {ORANGE};
             border-radius: 8px; padding: 10px 14px; color: #ffb27a; font-size: 0.88rem; margin-bottom: 8px; }}
 .cl-demo b {{ color: {ORANGE}; }}
+[data-testid="stSidebarHeader"] img[data-testid="stLogo"] {{ height: 3.4rem; max-width: 100%; }}
+[data-testid="stSidebarHeader"] {{ padding-top: 1.4rem; margin-bottom: 0.4rem; }}
+[data-testid="stPlotlyChart"] {{ background: {CHART_BG}; border-radius: 12px; overflow: hidden; padding: 6px 4px 2px; }}
 /* DataFacts: a nutrition label, inverted for dark mode */
 .df-label {{ border: 2px solid {INK}; border-radius: 4px; padding: 14px 18px 10px; background: #0b0b0c; }}
 .df-title {{ font: 800 2rem 'Inter', sans-serif; color: {INK}; letter-spacing: -0.02em; line-height: 1; }}

@@ -1,0 +1,114 @@
+run_id,date_run,model,feature_set,params,cv_roc_auc,cv_f1,cv_recall,notes,owner
+diego_001,2026-12-01,logistic,market,"{""C"": 0.001, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.5089,diego
+diego_002,2026-12-01,logistic,market,"{""C"": 0.001, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.6022,diego
+diego_003,2026-12-01,logistic,market,"{""C"": 0.0031622776601683794, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4897,diego
+diego_004,2026-12-01,logistic,market,"{""C"": 0.0031622776601683794, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.5730,diego
+diego_005,2026-12-01,logistic,market,"{""C"": 0.01, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4799,diego
+diego_006,2026-12-01,logistic,market,"{""C"": 0.01, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.5217,diego
+diego_007,2026-12-01,logistic,market,"{""C"": 0.03162277660168379, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4755,diego
+diego_008,2026-12-01,logistic,market,"{""C"": 0.03162277660168379, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4885,diego
+diego_009,2026-12-01,logistic,market,"{""C"": 0.1, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4743; SELECTED,diego
+diego_010,2026-12-01,logistic,market,"{""C"": 0.1, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4776,diego
+diego_011,2026-12-01,logistic,market,"{""C"": 0.31622776601683794, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4748,diego
+diego_012,2026-12-01,logistic,market,"{""C"": 0.31622776601683794, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4773,diego
+diego_013,2026-12-01,logistic,market,"{""C"": 1.0, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4758,diego
+diego_014,2026-12-01,logistic,market,"{""C"": 1.0, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4766,diego
+diego_015,2026-12-01,logistic,market,"{""C"": 3.1622776601683795, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4763,diego
+diego_016,2026-12-01,logistic,market,"{""C"": 3.1622776601683795, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4767,diego
+diego_017,2026-12-01,logistic,market,"{""C"": 10.0, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4766,diego
+diego_018,2026-12-01,logistic,market,"{""C"": 10.0, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4767,diego
+diego_019,2026-12-01,logistic,market,"{""C"": 31.622776601683793, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4766,diego
+diego_020,2026-12-01,logistic,market,"{""C"": 31.622776601683793, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4767,diego
+diego_021,2026-12-01,logistic,market,"{""C"": 100.0, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4767,diego
+diego_022,2026-12-01,logistic,market,"{""C"": 100.0, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4767,diego
+diego_023,2026-12-01,logistic,market_onchain,"{""C"": 0.001, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.5044,diego
+diego_024,2026-12-01,logistic,market_onchain,"{""C"": 0.001, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.5961,diego
+diego_025,2026-12-01,logistic,market_onchain,"{""C"": 0.0031622776601683794, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4822,diego
+diego_026,2026-12-01,logistic,market_onchain,"{""C"": 0.0031622776601683794, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.5725,diego
+diego_027,2026-12-01,logistic,market_onchain,"{""C"": 0.01, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4724,diego
+diego_028,2026-12-01,logistic,market_onchain,"{""C"": 0.01, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.5217,diego
+diego_029,2026-12-01,logistic,market_onchain,"{""C"": 0.03162277660168379, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4715,diego
+diego_030,2026-12-01,logistic,market_onchain,"{""C"": 0.03162277660168379, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4829,diego
+diego_031,2026-12-01,logistic,market_onchain,"{""C"": 0.1, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4752,diego
+diego_032,2026-12-01,logistic,market_onchain,"{""C"": 0.1, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4706; SELECTED,diego
+diego_033,2026-12-01,logistic,market_onchain,"{""C"": 0.31622776601683794, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4806,diego
+diego_034,2026-12-01,logistic,market_onchain,"{""C"": 0.31622776601683794, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4751,diego
+diego_035,2026-12-01,logistic,market_onchain,"{""C"": 1.0, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4852,diego
+diego_036,2026-12-01,logistic,market_onchain,"{""C"": 1.0, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4817,diego
+diego_037,2026-12-01,logistic,market_onchain,"{""C"": 3.1622776601683795, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4878,diego
+diego_038,2026-12-01,logistic,market_onchain,"{""C"": 3.1622776601683795, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4864,diego
+diego_039,2026-12-01,logistic,market_onchain,"{""C"": 10.0, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4888,diego
+diego_040,2026-12-01,logistic,market_onchain,"{""C"": 10.0, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4884,diego
+diego_041,2026-12-01,logistic,market_onchain,"{""C"": 31.622776601683793, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4892,diego
+diego_042,2026-12-01,logistic,market_onchain,"{""C"": 31.622776601683793, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4890,diego
+diego_043,2026-12-01,logistic,market_onchain,"{""C"": 100.0, ""l1_ratio"": 0.0}",,,,grid search; CV log loss 0.4893,diego
+diego_044,2026-12-01,logistic,market_onchain,"{""C"": 100.0, ""l1_ratio"": 1.0}",,,,grid search; CV log loss 0.4893,diego
+diego_045,2026-12-01,tree,market,"{""max_depth"": 1, ""min_samples_leaf"": 50}",0.5653,,,grid search; CV ROC-AUC 0.5653,diego
+diego_046,2026-12-01,tree,market,"{""max_depth"": 1, ""min_samples_leaf"": 100}",0.5653,,,grid search; CV ROC-AUC 0.5653,diego
+diego_047,2026-12-01,tree,market,"{""max_depth"": 1, ""min_samples_leaf"": 200}",0.5653,,,grid search; CV ROC-AUC 0.5653,diego
+diego_048,2026-12-01,tree,market,"{""max_depth"": 1, ""min_samples_leaf"": 400}",0.5578,,,grid search; CV ROC-AUC 0.5578,diego
+diego_049,2026-12-01,tree,market,"{""max_depth"": 2, ""min_samples_leaf"": 50}",0.5774,,,grid search; CV ROC-AUC 0.5774,diego
+diego_050,2026-12-01,tree,market,"{""max_depth"": 2, ""min_samples_leaf"": 100}",0.5784,,,grid search; CV ROC-AUC 0.5784,diego
+diego_051,2026-12-01,tree,market,"{""max_depth"": 2, ""min_samples_leaf"": 200}",0.5788,,,grid search; CV ROC-AUC 0.5788,diego
+diego_052,2026-12-01,tree,market,"{""max_depth"": 2, ""min_samples_leaf"": 400}",0.5546,,,grid search; CV ROC-AUC 0.5546,diego
+diego_053,2026-12-01,tree,market,"{""max_depth"": 3, ""min_samples_leaf"": 50}",0.5777,,,grid search; CV ROC-AUC 0.5777,diego
+diego_054,2026-12-01,tree,market,"{""max_depth"": 3, ""min_samples_leaf"": 100}",0.5812,,,grid search; CV ROC-AUC 0.5812; SELECTED,diego
+diego_055,2026-12-01,tree,market,"{""max_depth"": 3, ""min_samples_leaf"": 200}",0.576,,,grid search; CV ROC-AUC 0.5760,diego
+diego_056,2026-12-01,tree,market,"{""max_depth"": 3, ""min_samples_leaf"": 400}",0.5517,,,grid search; CV ROC-AUC 0.5517,diego
+diego_057,2026-12-01,tree,market,"{""max_depth"": 4, ""min_samples_leaf"": 50}",0.5423,,,grid search; CV ROC-AUC 0.5423,diego
+diego_058,2026-12-01,tree,market,"{""max_depth"": 4, ""min_samples_leaf"": 100}",0.5426,,,grid search; CV ROC-AUC 0.5426,diego
+diego_059,2026-12-01,tree,market,"{""max_depth"": 4, ""min_samples_leaf"": 200}",0.5676,,,grid search; CV ROC-AUC 0.5676,diego
+diego_060,2026-12-01,tree,market,"{""max_depth"": 4, ""min_samples_leaf"": 400}",0.5515,,,grid search; CV ROC-AUC 0.5515,diego
+diego_061,2026-12-01,tree,market,"{""max_depth"": 5, ""min_samples_leaf"": 50}",0.5551,,,grid search; CV ROC-AUC 0.5551,diego
+diego_062,2026-12-01,tree,market,"{""max_depth"": 5, ""min_samples_leaf"": 100}",0.544,,,grid search; CV ROC-AUC 0.5440,diego
+diego_063,2026-12-01,tree,market,"{""max_depth"": 5, ""min_samples_leaf"": 200}",0.576,,,grid search; CV ROC-AUC 0.5760,diego
+diego_064,2026-12-01,tree,market,"{""max_depth"": 5, ""min_samples_leaf"": 400}",0.5515,,,grid search; CV ROC-AUC 0.5515,diego
+diego_065,2026-12-01,tree,market,"{""max_depth"": 6, ""min_samples_leaf"": 50}",0.5344,,,grid search; CV ROC-AUC 0.5344,diego
+diego_066,2026-12-01,tree,market,"{""max_depth"": 6, ""min_samples_leaf"": 100}",0.536,,,grid search; CV ROC-AUC 0.5360,diego
+diego_067,2026-12-01,tree,market,"{""max_depth"": 6, ""min_samples_leaf"": 200}",0.5758,,,grid search; CV ROC-AUC 0.5758,diego
+diego_068,2026-12-01,tree,market,"{""max_depth"": 6, ""min_samples_leaf"": 400}",0.5515,,,grid search; CV ROC-AUC 0.5515,diego
+diego_069,2026-12-01,tree,market,"{""max_depth"": 8, ""min_samples_leaf"": 50}",0.5114,,,grid search; CV ROC-AUC 0.5114,diego
+diego_070,2026-12-01,tree,market,"{""max_depth"": 8, ""min_samples_leaf"": 100}",0.5328,,,grid search; CV ROC-AUC 0.5328,diego
+diego_071,2026-12-01,tree,market,"{""max_depth"": 8, ""min_samples_leaf"": 200}",0.5758,,,grid search; CV ROC-AUC 0.5758,diego
+diego_072,2026-12-01,tree,market,"{""max_depth"": 8, ""min_samples_leaf"": 400}",0.5515,,,grid search; CV ROC-AUC 0.5515,diego
+diego_073,2026-12-01,tree,market_onchain,"{""max_depth"": 1, ""min_samples_leaf"": 50}",0.5653,,,grid search; CV ROC-AUC 0.5653,diego
+diego_074,2026-12-01,tree,market_onchain,"{""max_depth"": 1, ""min_samples_leaf"": 100}",0.5653,,,grid search; CV ROC-AUC 0.5653,diego
+diego_075,2026-12-01,tree,market_onchain,"{""max_depth"": 1, ""min_samples_leaf"": 200}",0.5653,,,grid search; CV ROC-AUC 0.5653,diego
+diego_076,2026-12-01,tree,market_onchain,"{""max_depth"": 1, ""min_samples_leaf"": 400}",0.5578,,,grid search; CV ROC-AUC 0.5578,diego
+diego_077,2026-12-01,tree,market_onchain,"{""max_depth"": 2, ""min_samples_leaf"": 50}",0.5654,,,grid search; CV ROC-AUC 0.5654,diego
+diego_078,2026-12-01,tree,market_onchain,"{""max_depth"": 2, ""min_samples_leaf"": 100}",0.5774,,,grid search; CV ROC-AUC 0.5774; SELECTED,diego
+diego_079,2026-12-01,tree,market_onchain,"{""max_depth"": 2, ""min_samples_leaf"": 200}",0.5756,,,grid search; CV ROC-AUC 0.5756,diego
+diego_080,2026-12-01,tree,market_onchain,"{""max_depth"": 2, ""min_samples_leaf"": 400}",0.5453,,,grid search; CV ROC-AUC 0.5453,diego
+diego_081,2026-12-01,tree,market_onchain,"{""max_depth"": 3, ""min_samples_leaf"": 50}",0.5441,,,grid search; CV ROC-AUC 0.5441,diego
+diego_082,2026-12-01,tree,market_onchain,"{""max_depth"": 3, ""min_samples_leaf"": 100}",0.5746,,,grid search; CV ROC-AUC 0.5746,diego
+diego_083,2026-12-01,tree,market_onchain,"{""max_depth"": 3, ""min_samples_leaf"": 200}",0.562,,,grid search; CV ROC-AUC 0.5620,diego
+diego_084,2026-12-01,tree,market_onchain,"{""max_depth"": 3, ""min_samples_leaf"": 400}",0.5375,,,grid search; CV ROC-AUC 0.5375,diego
+diego_085,2026-12-01,tree,market_onchain,"{""max_depth"": 4, ""min_samples_leaf"": 50}",0.5488,,,grid search; CV ROC-AUC 0.5488,diego
+diego_086,2026-12-01,tree,market_onchain,"{""max_depth"": 4, ""min_samples_leaf"": 100}",0.5547,,,grid search; CV ROC-AUC 0.5547,diego
+diego_087,2026-12-01,tree,market_onchain,"{""max_depth"": 4, ""min_samples_leaf"": 200}",0.5549,,,grid search; CV ROC-AUC 0.5549,diego
+diego_088,2026-12-01,tree,market_onchain,"{""max_depth"": 4, ""min_samples_leaf"": 400}",0.5373,,,grid search; CV ROC-AUC 0.5373,diego
+diego_089,2026-12-01,tree,market_onchain,"{""max_depth"": 5, ""min_samples_leaf"": 50}",0.5262,,,grid search; CV ROC-AUC 0.5262,diego
+diego_090,2026-12-01,tree,market_onchain,"{""max_depth"": 5, ""min_samples_leaf"": 100}",0.5526,,,grid search; CV ROC-AUC 0.5526,diego
+diego_091,2026-12-01,tree,market_onchain,"{""max_depth"": 5, ""min_samples_leaf"": 200}",0.5524,,,grid search; CV ROC-AUC 0.5524,diego
+diego_092,2026-12-01,tree,market_onchain,"{""max_depth"": 5, ""min_samples_leaf"": 400}",0.5373,,,grid search; CV ROC-AUC 0.5373,diego
+diego_093,2026-12-01,tree,market_onchain,"{""max_depth"": 6, ""min_samples_leaf"": 50}",0.5352,,,grid search; CV ROC-AUC 0.5352,diego
+diego_094,2026-12-01,tree,market_onchain,"{""max_depth"": 6, ""min_samples_leaf"": 100}",0.5658,,,grid search; CV ROC-AUC 0.5658,diego
+diego_095,2026-12-01,tree,market_onchain,"{""max_depth"": 6, ""min_samples_leaf"": 200}",0.5519,,,grid search; CV ROC-AUC 0.5519,diego
+diego_096,2026-12-01,tree,market_onchain,"{""max_depth"": 6, ""min_samples_leaf"": 400}",0.5373,,,grid search; CV ROC-AUC 0.5373,diego
+diego_097,2026-12-01,tree,market_onchain,"{""max_depth"": 8, ""min_samples_leaf"": 50}",0.5209,,,grid search; CV ROC-AUC 0.5209,diego
+diego_098,2026-12-01,tree,market_onchain,"{""max_depth"": 8, ""min_samples_leaf"": 100}",0.5449,,,grid search; CV ROC-AUC 0.5449,diego
+diego_099,2026-12-01,tree,market_onchain,"{""max_depth"": 8, ""min_samples_leaf"": 200}",0.5521,,,grid search; CV ROC-AUC 0.5521,diego
+diego_100,2026-12-01,tree,market_onchain,"{""max_depth"": 8, ""min_samples_leaf"": 400}",0.5373,,,grid search; CV ROC-AUC 0.5373,diego
+diego_101,2026-12-01,har,market,{},0.7023,0.416,0.5649,selected model; pooled CV; 2025 ROC-AUC 0.683,diego
+diego_102,2026-12-01,har,market_onchain,{},0.6782,0.3894,0.6429,selected model; pooled CV; 2025 ROC-AUC 0.6935,diego
+diego_103,2026-12-01,logistic,market,{},0.6888,0.3986,0.6542,selected model; pooled CV; 2025 ROC-AUC 0.6721,diego
+diego_104,2026-12-01,logistic,market_onchain,{},0.6811,0.396,0.6364,selected model; pooled CV; 2025 ROC-AUC 0.7021,diego
+diego_105,2026-12-01,tree,market,{},0.6519,0.3371,0.3831,selected model; pooled CV; 2025 ROC-AUC 0.6134,diego
+diego_106,2026-12-01,tree,market_onchain,{},0.6665,0.4047,0.6429,selected model; pooled CV; 2025 ROC-AUC 0.6105,diego
+diego_107,2026-12-01,baseline,market,{},0.6013,0.3408,0.3442,selected model; pooled CV; 2025 ROC-AUC 0.58,diego
+diego_108,2026-12-01,naive,market,{},,,,volatility forecast; 2025 RMSE 2.149,diego
+diego_109,2026-12-01,moving,market,{},,,,volatility forecast; 2025 RMSE 1.843,diego
+diego_110,2026-12-01,exponential,market,{},,,,volatility forecast; 2025 RMSE 1.768; alpha = 0.03,diego
+diego_111,2026-12-01,arima,market,{},,,,"volatility forecast; 2025 RMSE 1.779; orders {'BTC': '(3,0,2)', 'ETH': '(3,0,2)', 'XRP': '(3,0,1)'}",diego
+diego_112,2026-12-01,har,market,{},,,,volatility forecast; 2025 RMSE 1.687,diego
+diego_113,2026-12-01,har,market_onchain,{},,,,volatility forecast; 2025 RMSE 1.660,diego

@@ -1,0 +1,28 @@
+column,type,source,description
+asset,categorical,n/a,"Coin ticker (BTC, ETH, XRP)"
+date,date,n/a,UTC calendar day
+open/high/low/close,numeric,Binance,Daily OHLC price in USDT
+volume / quote_volume,numeric,Binance,Traded amount in coin / in USDT
+n_trades,numeric,Binance,Number of trades
+taker_buy_base_volume,numeric,Binance,Volume where the buyer crossed the spread
+tx_count,numeric,Coin Metrics,On-chain transactions per day
+active_addresses,numeric,Coin Metrics,Unique active addresses per day
+fees_native / fees_usd,numeric,Coin Metrics x Binance,Total network fees (coin units / USD)
+mvrv,numeric,Coin Metrics,Market value to realized value ratio
+supply,numeric,Coin Metrics,Circulating supply
+fng_value,numeric,Alternative.me,"Crypto Fear & Greed Index, 0 (extreme fear) to 100 (extreme greed)"
+fng_class,categorical,Alternative.me,extreme_fear / fear / neutral / greed / extreme_greed
+"log_ret_1d, ret_7d, ret_30d",numeric (engineered),Binance,Log returns over 1/7/30 days
+"rv_7d, rv_30d (+ logs)",numeric (engineered),Binance,Trailing realized volatility (RMS of daily log returns)
+log_park_1d/7d/30d,numeric (engineered),Binance,Log Parkinson high-low range volatility
+"volume_z30, volume_chg_7d, trades_chg_7d",numeric (engineered),Binance,Abnormal volume / trade activity
+taker_buy_ratio_7d,numeric (engineered),Binance,"Share of volume from aggressive buyers, 7 days"
+"momentum_30d, drawdown_30d",numeric (engineered),Binance,Price vs 30-day mean / 30-day high
+tx_/adr_/fee_chg_7d,numeric (engineered),Coin Metrics,Log change in 7-day average activity
+tx_/adr_/fee_z30,numeric (engineered),Coin Metrics,30-day rolling z-score of log activity
+"log_mvrv, mvrv_chg_7d",numeric (engineered),Coin Metrics,Valuation level and 7-day change
+onchain_activity_score,numeric (engineered),Coin Metrics,Mean of tx/adr/fee z-scores (app display)
+fng_chg_7d,numeric (engineered),Alternative.me,Change in the Fear & Greed score over the last 7 days
+"day_of_week, month, is_weekend, year",categorical,n/a,Calendar fields
+trend_state,categorical,Binance,Uptrend if close above 30-day average
+target_vol_7d,numeric (TARGET),Binance,Realized volatility over the NEXT 7 days
