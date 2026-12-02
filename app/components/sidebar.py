@@ -15,10 +15,15 @@ def setup(title, icon="🔍", header=True):
     if LOGO_WORDMARK.exists():
         st.logo(str(LOGO_WORDMARK), icon_image=str(LOGO_ICON), size="large")
 
-    # Remember the asset across pages (widget state alone resets when you switch pages)
-    current = st.session_state.get("asset", "btc")
+    # Remember the asset across pages (widget state alone resets when you switch pages).
+    # Only offer assets the data covers.
+    from components.loaders import available_assets
+    assets = available_assets()
+    current = st.session_state.get("asset", assets[0])
+    if current not in assets:
+        current = assets[0]
     st.session_state["asset"] = st.sidebar.selectbox(
-        "Asset", ASSETS, index=ASSETS.index(current), format_func=ASSET_NAMES.get)
+        "Asset", assets, index=assets.index(current), format_func=ASSET_NAMES.get)
 
     st.sidebar.divider()
     st.sidebar.caption("CryptoLens · DS 6021 Final Project")

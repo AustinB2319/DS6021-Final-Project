@@ -77,7 +77,7 @@ if preds is not None and metrics is not None:
     p = p[p["feature_set"] == fs].sort_values("date")
     if len(p):
         prob = p.iloc[-1]["prob_high_vol"]
-        c2.metric("7-day volatility risk", "High" if prob >= metrics["decision_threshold"] else "Normal",
+        c2.metric("7-day volatility risk", "High" if prob >= loaders.threshold_for(final["model"], fs) else "Normal",
                   f"{prob:.0%} probability", delta_color="off")
 
 if regimes is not None:

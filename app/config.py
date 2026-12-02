@@ -28,12 +28,24 @@ CONTRACT_FILES = {
 }
 
 
+# Real files may use the pipeline's own names; these count as the contract file
+ALIASES = {
+    "data/processed/master.csv": ["data/processed/cryptolens_master_clean.csv"],
+    "data/processed/features.csv": ["data/processed/cryptolens_features.csv"],
+}
+
+
 def resolve(rel):
     """Return (path, source) for a contract file; source is "real", "mock" or None."""
-    real, mock = REPO / rel, MOCK_ROOT / rel
-    if DATA_MODE != "mock" and real.exists():
-        return real, "real"
+    if DATA_MODE != "mock":
+        for candidate in [rel, *ALIASES.get(rel, [])]:
+            if (REPO / candidate).exists():
+                return REPO / candidate, "real"
+    mock = MOCK_ROOT / rel
     if DATA_MODE != "real" and mock.exists():
+        # Mock events are labeled "[MOCK]"; never draw them on real price charts
+        if rel == "data/external/events.csv" and resolve("data/processed/master.csv")[1] == "real":
+            return None, None
         return mock, "mock"
     return None, None
 
@@ -58,4 +70,5 @@ REGIME_COLORS = {"calm": "#a1a1aa", "normal": "#52525b", "stressed": "#ea580c"}
 REGIME_RAMP = ["#a1a1aa", "#52525b", "#71717a", "#3f3f46", "#d4d4d8"]
 FEATURE_SET_NAMES = {"market": "Market only", "market_onchain": "Market + on-chain"}
 MODEL_NAMES = {"baseline": "Naive baseline", "logistic": "Logistic regression",
-               "knn": "KNN", "tree": "Classification tree", "ensemble": "Tree ensemble"}
+               "knn": "KNN", "tree": "Classification tree", "ensemble": "Tree ensemble",
+               "har": "HAR time series"}

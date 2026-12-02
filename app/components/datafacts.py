@@ -9,18 +9,25 @@ import streamlit as st
 
 from config import FEATURE_SET_NAMES, MODEL_NAMES, ONCHAIN_ASSETS
 
+# (name, what, url, used by): "all" = every model, "onchain" = market + on-chain models only
 SOURCES = [
-    ("Binance Public Data", "Daily OHLCV, trades, taker volume", "https://data.binance.vision"),
-    ("Coin Metrics Community", "On-chain activity (BTC, ETH, XRP)", "https://docs.coinmetrics.io"),
-    ("Alternative.me", "Fear & Greed Index", "https://alternative.me/crypto/fear-and-greed-index/"),
-    ("FRED", "VIX, dollar index, 10Y yield", "https://fred.stlouisfed.org"),
+    ("Binance Public Data", "Daily OHLCV, trades, taker volume", "https://data.binance.vision", "all"),
+    ("Coin Metrics Community", "On-chain activity and MVRV (BTC, ETH, XRP)",
+     "https://docs.coinmetrics.io", "onchain"),
 ]
+NOT_USED = ("The Fear & Greed Index was tested as a feature but didn't improve the models, "
+            "so it isn't used.")
+
+
+def sources_for(entry):
+    onchain = "onchain" in entry["feature_set"]
+    return [s for s in SOURCES if s[3] == "all" or onchain]
 
 LIMITATIONS = [
     "Trained on 2021–2024; crypto market structure keeps changing (ETFs, regulation).",
     "Predicts a volatility risk class, not price direction or size.",
     "Prices come from a single exchange (Binance).",
-    "Fear & Greed is market-wide and BTC-centric, not asset-specific.",
+    "Covers BTC, ETH and XRP. SOL was left out because no free on-chain data exists for it.",
 ]
 
 
@@ -41,7 +48,7 @@ def render(asset, entry, metrics, data_through, prob=None):
     if asset not in entry["assets"]:
         warnings.append("Model was not trained on this asset")
 
-    n_sources = sum(1 for n, _, _ in SOURCES if not (n.startswith("Coin Metrics") and asset not in ONCHAIN_ASSETS))
+    n_sources = len(sources_for(entry))
     t, cv = entry["test"], entry["cv"]
     row = lambda k, v, bold=True: (f'<div class="df-row"><span>{"<b>" + k + "</b>" if bold else k}</span>'
                                    f'<span class="v">{v}</span></div>')
@@ -74,10 +81,9 @@ def render(asset, entry, metrics, data_through, prob=None):
         with st.expander("Variables used", expanded=True):
             st.write(", ".join(f"`{f}`" for f in entry["features"]) or "None (rule-based baseline)")
         with st.expander("Data sources"):
-            for name, what, url in SOURCES:
-                if name.startswith("Coin Metrics") and asset not in ONCHAIN_ASSETS:
-                    continue
+            for name, what, url, _ in sources_for(entry):
                 st.markdown(f"- [{name}]({url}): {what}")
+            st.caption(NOT_USED)
             st.markdown(f"- Train {metrics['train_period'][0]} to {metrics['train_period'][1]}; "
                         f"test {metrics['test_period'][0]} to {metrics['test_period'][1]}")
         with st.expander("Limitations"):
