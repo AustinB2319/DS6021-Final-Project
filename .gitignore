@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Binance monthly zip downloads (re-created by notebooks/01_data_pipeline.ipynb; contract: no ZIPs in git)
+data/raw/binance/zips/

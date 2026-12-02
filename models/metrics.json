@@ -1,0 +1,285 @@
+{
+  "generated_at": "2026-12-01",
+  "target": "high_vol_7d",
+  "train_period": [
+    "2021-01-01",
+    "2024-12-31"
+  ],
+  "test_period": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "final_model": {
+    "model": "logistic",
+    "feature_set": "market_onchain"
+  },
+  "decision_threshold": 0.2953,
+  "models": [
+    {
+      "model": "har",
+      "feature_set": "market",
+      "assets": [
+        "btc",
+        "eth",
+        "xrp"
+      ],
+      "features": [
+        "log_park_1d",
+        "log_park_7d",
+        "log_park_30d",
+        "asset"
+      ],
+      "decision_threshold": 0.3913,
+      "cv": {
+        "roc_auc": 0.7023,
+        "f1": 0.416,
+        "precision": 0.3292,
+        "recall": 0.5649
+      },
+      "test": {
+        "roc_auc": 0.683,
+        "f1": 0.2621,
+        "precision": 0.3276,
+        "recall": 0.2184
+      },
+      "notes": "HAR volatility forecast turned into P(next-week volatility > cut-off); sigma = 0.493"
+    },
+    {
+      "model": "har",
+      "feature_set": "market_onchain",
+      "assets": [
+        "btc",
+        "eth",
+        "xrp"
+      ],
+      "features": [
+        "log_park_1d",
+        "log_park_7d",
+        "log_park_30d",
+        "tx_chg_7d",
+        "adr_chg_7d",
+        "fee_chg_7d",
+        "tx_z30",
+        "adr_z30",
+        "fee_z30",
+        "log_mvrv",
+        "mvrv_chg_7d",
+        "asset"
+      ],
+      "decision_threshold": 0.2863,
+      "cv": {
+        "roc_auc": 0.6782,
+        "f1": 0.3894,
+        "precision": 0.2793,
+        "recall": 0.6429
+      },
+      "test": {
+        "roc_auc": 0.6935,
+        "f1": 0.3968,
+        "precision": 0.303,
+        "recall": 0.5747
+      },
+      "notes": "HAR volatility forecast turned into P(next-week volatility > cut-off); sigma = 0.494"
+    },
+    {
+      "model": "logistic",
+      "feature_set": "market",
+      "assets": [
+        "btc",
+        "eth",
+        "xrp"
+      ],
+      "features": [
+        "log_ret_1d",
+        "ret_7d",
+        "ret_30d",
+        "log_rv_7d",
+        "log_rv_30d",
+        "log_park_1d",
+        "log_park_7d",
+        "log_park_30d",
+        "volume_z30",
+        "volume_chg_7d",
+        "trades_chg_7d",
+        "taker_buy_ratio_7d",
+        "momentum_30d",
+        "drawdown_30d",
+        "asset"
+      ],
+      "decision_threshold": 0.3047,
+      "cv": {
+        "roc_auc": 0.6888,
+        "f1": 0.3986,
+        "precision": 0.2866,
+        "recall": 0.6542
+      },
+      "test": {
+        "roc_auc": 0.6721,
+        "f1": 0.326,
+        "precision": 0.2827,
+        "recall": 0.3851
+      },
+      "notes": "Logistic regression; standardized inputs; penalty and C chosen by time-ordered CV log loss; L2 (Ridge), C = 0.1"
+    },
+    {
+      "model": "logistic",
+      "feature_set": "market_onchain",
+      "assets": [
+        "btc",
+        "eth",
+        "xrp"
+      ],
+      "features": [
+        "log_ret_1d",
+        "ret_7d",
+        "ret_30d",
+        "log_rv_7d",
+        "log_rv_30d",
+        "log_park_1d",
+        "log_park_7d",
+        "log_park_30d",
+        "volume_z30",
+        "volume_chg_7d",
+        "trades_chg_7d",
+        "taker_buy_ratio_7d",
+        "momentum_30d",
+        "drawdown_30d",
+        "tx_chg_7d",
+        "adr_chg_7d",
+        "fee_chg_7d",
+        "tx_z30",
+        "adr_z30",
+        "fee_z30",
+        "log_mvrv",
+        "mvrv_chg_7d",
+        "asset"
+      ],
+      "decision_threshold": 0.2953,
+      "cv": {
+        "roc_auc": 0.6811,
+        "f1": 0.396,
+        "precision": 0.2874,
+        "recall": 0.6364
+      },
+      "test": {
+        "roc_auc": 0.7021,
+        "f1": 0.3824,
+        "precision": 0.3096,
+        "recall": 0.5
+      },
+      "notes": "Logistic regression; standardized inputs; penalty and C chosen by time-ordered CV log loss; L1 (Lasso), C = 0.1"
+    },
+    {
+      "model": "tree",
+      "feature_set": "market",
+      "assets": [
+        "btc",
+        "eth",
+        "xrp"
+      ],
+      "features": [
+        "log_ret_1d",
+        "ret_7d",
+        "ret_30d",
+        "log_rv_7d",
+        "log_rv_30d",
+        "log_park_1d",
+        "log_park_7d",
+        "log_park_30d",
+        "volume_z30",
+        "volume_chg_7d",
+        "trades_chg_7d",
+        "taker_buy_ratio_7d",
+        "momentum_30d",
+        "drawdown_30d",
+        "asset"
+      ],
+      "decision_threshold": 0.4693,
+      "cv": {
+        "roc_auc": 0.6519,
+        "f1": 0.3371,
+        "precision": 0.301,
+        "recall": 0.3831
+      },
+      "test": {
+        "roc_auc": 0.6134,
+        "f1": 0.168,
+        "precision": 0.2763,
+        "recall": 0.1207
+      },
+      "notes": "Classification tree; depth and leaf size chosen by time-ordered CV ROC-AUC; max_depth = 3, min_samples_leaf = 100"
+    },
+    {
+      "model": "tree",
+      "feature_set": "market_onchain",
+      "assets": [
+        "btc",
+        "eth",
+        "xrp"
+      ],
+      "features": [
+        "log_ret_1d",
+        "ret_7d",
+        "ret_30d",
+        "log_rv_7d",
+        "log_rv_30d",
+        "log_park_1d",
+        "log_park_7d",
+        "log_park_30d",
+        "volume_z30",
+        "volume_chg_7d",
+        "trades_chg_7d",
+        "taker_buy_ratio_7d",
+        "momentum_30d",
+        "drawdown_30d",
+        "tx_chg_7d",
+        "adr_chg_7d",
+        "fee_chg_7d",
+        "tx_z30",
+        "adr_z30",
+        "fee_z30",
+        "log_mvrv",
+        "mvrv_chg_7d",
+        "asset"
+      ],
+      "decision_threshold": 0.4102,
+      "cv": {
+        "roc_auc": 0.6665,
+        "f1": 0.4047,
+        "precision": 0.2953,
+        "recall": 0.6429
+      },
+      "test": {
+        "roc_auc": 0.6105,
+        "f1": 0.168,
+        "precision": 0.2763,
+        "recall": 0.1207
+      },
+      "notes": "Classification tree; depth and leaf size chosen by time-ordered CV ROC-AUC; max_depth = 2, min_samples_leaf = 100"
+    },
+    {
+      "model": "baseline",
+      "feature_set": "market",
+      "assets": [
+        "btc",
+        "eth",
+        "xrp"
+      ],
+      "features": [],
+      "decision_threshold": 0.5,
+      "cv": {
+        "roc_auc": 0.6013,
+        "f1": 0.3408,
+        "precision": 0.3376,
+        "recall": 0.3442
+      },
+      "test": {
+        "roc_auc": 0.58,
+        "f1": 0.2963,
+        "precision": 0.2938,
+        "recall": 0.2989
+      },
+      "notes": "Persistence rule: high risk if the last 7 days were already above the coin's cut-off"
+    }
+  ]
+}

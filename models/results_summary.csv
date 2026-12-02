@@ -1,0 +1,12 @@
+task,model,feature_set,settings,RMSE,MAE,ROC-AUC,Recall,Precision,F1,threshold
+Volatility forecast,Naive,Reference,,2.14856850159911,1.5166300719615853,,,,,
+Volatility forecast,Moving average (30 days),Reference,,1.8425666440250572,1.3095531180783577,,,,,
+Volatility forecast,Exponential smoothing,Reference,alpha = 0.03,1.7680904089000984,1.2882821384986582,,,,,
+Volatility forecast,ARIMA,Reference,"orders {'BTC': '(3,0,2)', 'ETH': '(3,0,2)', 'XRP': '(3,0,1)'}",1.7786474004151689,1.3054327703425845,,,,,
+Volatility forecast,HAR,Market,,1.6865689455502062,1.1450305266499774,,,,,
+Volatility forecast,HAR,Market + On-chain,,1.6597071226420563,1.1499475940441288,,,,,
+High-risk week,Persistence rule,Reference,,,,0.5799808429118775,0.2988505747126437,0.2937853107344633,0.2962962962962963,0.5
+High-risk week,Logistic regression,Market,"L2 (Ridge), C = 0.1",,,0.6720625798212004,0.3850574712643678,0.28270042194092826,0.3260340632603406,0.304730363030674
+High-risk week,Logistic regression,Market + On-chain,"L1 (Lasso), C = 0.1",,,0.7021200510855683,0.5,0.3096085409252669,0.3824175824175824,0.2953370848539632
+High-risk week,Classification tree,Market,"max_depth = 3, min_samples_leaf = 100",,,0.6133588761174968,0.1206896551724138,0.27631578947368424,0.168,0.4692982456140351
+High-risk week,Classification tree,Market + On-chain,"max_depth = 2, min_samples_leaf = 100",,,0.6104948914431674,0.1206896551724138,0.27631578947368424,0.168,0.41017488076311603
