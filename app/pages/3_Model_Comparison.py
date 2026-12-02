@@ -88,9 +88,11 @@ sets = sorted(test.loc[test["model"] == model, "feature_set"].unique())
 feature_set = c2.selectbox("Feature set", sets, format_func=FEATURE_SET_NAMES.get, key="cmp_fs",
                            index=sets.index(final["feature_set"])
                            if final["feature_set"] in sets else 0)
-default_t = float(metrics["decision_threshold"])
-t = c3.slider("Decision threshold", 0.05, 0.95, default_t, 0.05, format="%.2f", key="cmp_t",
-              help=f"The app's default is {default_t:.0%}.")
+# Each model has its own tuned threshold; the slider starts there and resets when the model changes
+default_t = min(max(loaders.threshold_for(model, feature_set), 0.05), 0.95)
+t = c3.slider("Decision threshold", 0.05, 0.95, default_t, 0.005, format="%.3f",
+              key=f"cmp_t_{model}_{feature_set}",
+              help=f"This model's tuned threshold is {default_t:.3f}.")
 
 sel = test[(test["model"] == model) & (test["feature_set"] == feature_set)]
 y = sel["actual"].astype(int).to_numpy()

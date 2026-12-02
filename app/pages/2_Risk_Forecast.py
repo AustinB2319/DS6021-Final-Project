@@ -24,7 +24,7 @@ model = final["model"]
 # Assets without on-chain data fall back to the market-only version of the final model
 feature_set = final["feature_set"] if asset in ONCHAIN_ASSETS else "market"
 entry = loaders.model_entry(model, feature_set)
-threshold = metrics["decision_threshold"]
+threshold = loaders.threshold_for(model, feature_set)
 
 p = (preds[(preds["asset"] == asset) & (preds["model"] == model)
            & (preds["feature_set"] == feature_set)]
@@ -53,10 +53,11 @@ elif mode == "Jump to a market event":
     ev = (events[events["asset"].isin([asset, "all"])
                  & (events["date"] - pd.Timedelta(days=1)).dt.date.between(lo, last_day)]
           .sort_values("date") if events is not None else pd.DataFrame())
-    if ev.empty:
-        st.info("No events in this period for this asset. Turn on the training period above, "
-                "or check `events.csv`." if not show_train else
-                "No events for this asset yet. They come from `events.csv`.")
+    if events is None:
+        st.info("No market events yet. They'll appear here once `events.csv` is added to the repo.")
+    elif ev.empty:
+        st.info("No events in this period for this asset. Turn on the training period above "
+                "to include 2021–2024." if not show_train else "No events for this asset.")
     else:
         label = st.selectbox("Event", ev.index, key="event_pick",
                              format_func=lambda i: f"{ev.at[i, 'date']:%b %d, %Y} · {ev.at[i, 'title']}")
