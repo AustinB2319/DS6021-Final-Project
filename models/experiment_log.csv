@@ -112,3 +112,9 @@ diego_110,2026-12-01,exponential,market,{},,,,volatility forecast; 2025 RMSE 1.7
 diego_111,2026-12-01,arima,market,{},,,,"volatility forecast; 2025 RMSE 1.779; orders {'BTC': '(3,0,2)', 'ETH': '(3,0,2)', 'XRP': '(3,0,1)'}",diego
 diego_112,2026-12-01,har,market,{},,,,volatility forecast; 2025 RMSE 1.687,diego
 diego_113,2026-12-01,har,market_onchain,{},,,,volatility forecast; 2025 RMSE 1.660,diego
+regimes_001,2026-12-02,logistic,market,"{""C"": 0.1, ""l1_ratio"": 0.0}",0.6888,0.3994,0.6558,Section 7 regimes test; regime inputs: none; 2025 ROC-AUC 0.6721; CV slightly optimistic for regime rows,austin
+regimes_002,2026-12-02,logistic,market+regime,"{""C"": 0.1, ""l1_ratio"": 0.0}",0.6854,0.3957,0.6234,Section 7 regimes test; regime inputs: regime label; 2025 ROC-AUC 0.6739; CV slightly optimistic for regime rows,austin
+regimes_003,2026-12-02,logistic,market+pcs,"{""C"": 0.03162277660168379, ""l1_ratio"": 0.0}",0.6902,0.3966,0.5714,Section 7 regimes test; regime inputs: PC1-PC4; 2025 ROC-AUC 0.6815; CV slightly optimistic for regime rows,austin
+regimes_004,2026-12-02,logistic,market_onchain,"{""C"": 0.1, ""l1_ratio"": 1.0}",0.6811,0.3968,0.638,Section 7 regimes test; regime inputs: none; 2025 ROC-AUC 0.7021; CV slightly optimistic for regime rows,austin
+regimes_005,2026-12-02,logistic,market_onchain+regime,"{""C"": 0.1, ""l1_ratio"": 1.0}",0.6795,0.3953,0.6315,Section 7 regimes test; regime inputs: regime label; 2025 ROC-AUC 0.7001; CV slightly optimistic for regime rows,austin
+regimes_006,2026-12-02,logistic,market_onchain+pcs,"{""C"": 0.01, ""l1_ratio"": 0.0}",0.6824,0.3958,0.6396,Section 7 regimes test; regime inputs: PC1-PC4; 2025 ROC-AUC 0.6973; CV slightly optimistic for regime rows,austin

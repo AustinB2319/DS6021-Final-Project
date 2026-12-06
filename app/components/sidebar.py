@@ -19,15 +19,25 @@ def setup(title, icon="🔍", header=True):
     # Only offer assets the data covers.
     from components.loaders import available_assets
     assets = available_assets()
-    current = st.session_state.get("asset", assets[0])
-    if current not in assets:
-        current = assets[0]
-    st.session_state["asset"] = st.sidebar.selectbox(
-        "Asset", assets, index=assets.index(current), format_func=ASSET_NAMES.get)
+    if st.session_state.get("asset") not in assets:
+        st.session_state["asset"] = assets[0]
+    # Seed the widget from the remembered asset (Streamlit clears widget state on page change),
+    # and save the new pick in a callback, which runs before the page re-renders.
+    st.session_state["asset_pick"] = st.session_state["asset"]
+    st.sidebar.selectbox("Asset", assets, key="asset_pick", format_func=ASSET_NAMES.get,
+                         on_change=lambda: st.session_state.update(asset=st.session_state["asset_pick"]))
 
     st.sidebar.divider()
     st.sidebar.caption("CryptoLens · DS 6021 Final Project")
-    st.sidebar.caption("Educational project, not financial advice.")
+    st.sidebar.html(
+        '<div style="border:1px solid #2a2c31; border-left:3px solid #ff7a1a; border-radius:8px; '
+        'padding:10px 12px; background:#17181b; font-size:0.8rem; line-height:1.45; color:#9a9ca3;">'
+        '<div style="color:#ff7a1a; font-weight:700; letter-spacing:0.12em; font-size:0.72rem; '
+        'margin-bottom:4px;">DISCLAIMER</div>'
+        "This site does not encourage you to buy any cryptocurrency, or to invest at all. "
+        "It reflects the work and opinions of a UVA MSDS Machine Learning I student group, "
+        "not a financial advisor. Before investing in cryptocurrency, talk to a financial "
+        "advisor and do your own research.</div>")
 
     simulated = simulated_sections()
     if simulated and len(simulated) == len(set(CONTRACT_FILES.values())):

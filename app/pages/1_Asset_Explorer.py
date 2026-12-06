@@ -3,7 +3,7 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from components import loaders
+from components import loaders, theme
 from components.sidebar import setup
 from config import ASSET_NAMES
 
@@ -33,8 +33,10 @@ if events is not None:
         marker=dict(symbol="diamond", size=11, color="#ea580c", line=dict(width=1.5, color="#ffffff")),
         customdata=ev[["title", "event_type"]],
         hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]}<br>%{x|%b %d, %Y}<extra></extra>"))
+log_scale = st.toggle("Log scale", value=True)
+if log_scale and len(m):
+    fig.update_yaxes(type="log", **theme.log_ticks(m["close"]))
 fig.update_layout(title=f"{ASSET_NAMES[asset]} daily close (USDT)", height=420,
-                  yaxis_type="log" if st.toggle("Log scale", value=True) else "linear",
                   margin=dict(t=50, b=10), hovermode="x unified", legend=dict(orientation="h"))
 st.plotly_chart(fig, width="stretch", theme=None)
 

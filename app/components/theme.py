@@ -100,5 +100,15 @@ code {{ color: #d4d4d8 !important; background: #222428 !important; }}
 """
 
 
+def log_ticks(values):
+    """Tick positions and labels (1-2-5 steps) for a log-scale price axis."""
+    import math
+    lo, hi = float(min(values)), float(max(values))
+    vals = [m * 10 ** k for k in range(math.floor(math.log10(lo)) - 1, math.ceil(math.log10(hi)) + 1)
+            for m in (1, 2, 5) if lo / 1.1 <= m * 10 ** k <= hi * 1.1]
+    text = [f"${v:,.0f}" if v >= 10 else f"${v:g}" for v in vals]
+    return dict(tickmode="array", tickvals=vals, ticktext=text)
+
+
 def apply():
     st.html(CSS)
