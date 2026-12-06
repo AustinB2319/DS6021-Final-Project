@@ -39,8 +39,9 @@ mode = st.radio("Show", ["Latest forecast", "Pick a date"],
                 horizontal=True, label_visibility="collapsed")
 show_train = st.toggle(
     "Include training period (2021–2024)", value=False, key="show_train",
-    help="By default you can only pick 2025 days, which the model never saw during "
-         "training. Training-period predictions come from walk-forward cross-validation.")
+    help="Off: the chart and date picker cover 2025 only, which the model never saw during "
+         "training. On: they also cover 2021–2024, where predictions come from walk-forward "
+         "cross-validation.")
 lo = first_day if show_train else test_start_day
 
 chosen = last_day
@@ -101,16 +102,27 @@ with left:
 
 with right:
     test_start = p.loc[p["split"] == "test", "date"].min()
+    shown = p if show_train else p[p["split"] == "test"]        # the toggle sets the chart's span
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=p["date"], y=p["prob_high_vol"], name="Predicted probability",
+    fig.add_trace(go.Scatter(x=shown["date"], y=shown["prob_high_vol"], name="Predicted probability",
                              line=dict(width=1.2, color="#ea580c"),
                              fill="tozeroy", fillcolor="rgba(234,88,12,0.10)"))
-    hits = p[p["actual"] == 1]
-    fig.add_trace(go.Scatter(x=hits["date"], y=[1.03] * len(hits), mode="markers",
-                             name="Actual high-vol week",
-                             marker=dict(symbol="line-ns-open", size=7, color="#52525b")))
-    fig.add_hline(y=threshold, line_dash="dot", line_color="#71717a")
-    if pd.notna(test_start):
+    # Was each day's call right? One row of ticks per kind of outcome, above the chart
+    known = shown[shown["actual"].notna()]
+    flagged, volatile = known["prob_high_vol"] >= threshold, known["actual"] == 1
+    OUTCOMES = [("Caught", flagged & volatile, 1.16, "#15803d"),
+                ("Missed", ~flagged & volatile, 1.11, "#dc2626"),
+                ("False alarm", flagged & ~volatile, 1.06, "#d97706")]
+    for name, mask, y, color in OUTCOMES:
+        days = known.loc[mask, "date"]
+        fig.add_trace(go.Scatter(x=days, y=[y] * len(days), mode="markers", name=name,
+                                 marker=dict(symbol="line-ns-open", size=9, color=color,
+                                             line=dict(width=2, color=color)),
+                                 hovertemplate=name + "<extra></extra>"))
+    fig.add_hline(y=threshold, line_dash="dot", line_color="#71717a",
+                  annotation_text=f"Warning threshold ({threshold:.0%})",
+                  annotation_position="top left", annotation_font_color="#52525b")
+    if show_train and pd.notna(test_start):
         fig.add_vrect(x0=test_start, x1=p["date"].max(), fillcolor="rgba(24,24,27,0.05)",
                       line_width=0, annotation_text="2025 test", annotation_position="top left",
                       annotation_font_color="#71717a")
@@ -118,16 +130,22 @@ with right:
     fig.add_trace(go.Scatter(x=[row["date"]], y=[prob], mode="markers", name="Selected day",
                              marker=dict(size=11, color="#ea580c",
                                          line=dict(width=2, color="#18181b"))))
-    # Zoom to the months around the selected day; double-click the chart to see 2021–2025
-    x0 = max(row["date"] - pd.Timedelta(days=150), pd.Timestamp(lo))
-    x1 = min(row["date"] + pd.Timedelta(days=60), p["date"].max())
+    pad = pd.Timedelta(days=5)
     fig.update_layout(title="Predicted risk vs. what happened", height=420,
-                      xaxis=dict(range=[x0, x1]),
-                      yaxis=dict(range=[0, 1.08], tickformat=".0%"), margin=dict(t=50, b=10),
+                      xaxis=dict(range=[shown["date"].min() - pad, shown["date"].max() + pad]),
+                      yaxis=dict(range=[0, 1.2], tickformat=".0%", tickvals=[0, .2, .4, .6, .8, 1]),
+                      margin=dict(t=50, b=10),
                       hovermode="x unified", legend=dict(orientation="h"))
     st.plotly_chart(fig, width="stretch", theme=None)
-    st.caption("Zoomed to the months around the selected day. Double-click the chart "
-               "to see all of 2021–2025.")
+    n_vol = int(volatile.sum())
+    st.caption(f"**In this view:** the model caught {int((flagged & volatile).sum())} of {n_vol} "
+               f"days that led into a volatile week, missed {int((~flagged & volatile).sum())}, and "
+               f"raised {int((flagged & ~volatile).sum())} false alarms. "
+               "Correct calls of a normal week aren't marked (they're most days).")
+    st.caption("Orange area: the model's daily probability of a high-volatility week. "
+               "Dotted line: the warning threshold; days above it are flagged High. "
+               "Ticks along the top: green = caught, red = missed, amber = false alarm. "
+               "Drag on the chart to zoom; double-click to reset.")
 
     dl = p[["date", "asset", "split", "model", "feature_set", "prob_high_vol", "pred", "actual"]]
     st.download_button("Download this asset's predictions (CSV)",
