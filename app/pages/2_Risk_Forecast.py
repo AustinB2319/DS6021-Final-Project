@@ -113,12 +113,19 @@ with right:
     OUTCOMES = [("Caught", flagged & volatile, 1.16, "#15803d"),
                 ("Missed", ~flagged & volatile, 1.11, "#dc2626"),
                 ("False alarm", flagged & ~volatile, 1.06, "#d97706")]
+    is_test = known["split"] == "test"
     for name, mask, y, color in OUTCOMES:
-        days = known.loc[mask, "date"]
-        fig.add_trace(go.Scatter(x=days, y=[y] * len(days), mode="markers", name=name,
-                                 marker=dict(symbol="line-ns-open", size=9, color=color,
-                                             line=dict(width=2, color=color)),
-                                 hovertemplate=name + "<extra></extra>"))
+        # 2025 ticks are solid; 2021-2024 ticks are faded (cross-validated, used for tuning)
+        for part, opacity, label in [(~is_test, 0.35, f"{name} (2021–24, CV)"), (is_test, 1.0, name)]:
+            days = known.loc[mask & part, "date"]
+            if days.empty:
+                continue
+            fig.add_trace(go.Scatter(x=days, y=[y] * len(days), mode="markers", name=name,
+                                     legendgroup=name, showlegend=bool(opacity == 1.0 or not is_test.any()),
+                                     opacity=opacity,
+                                     marker=dict(symbol="line-ns-open", size=9, color=color,
+                                                 line=dict(width=2, color=color)),
+                                     hovertemplate=label + "<extra></extra>"))
     fig.add_hline(y=threshold, line_dash="dot", line_color="#71717a",
                   annotation_text=f"Warning threshold ({threshold:.0%})",
                   annotation_position="top left", annotation_font_color="#52525b")
@@ -137,11 +144,16 @@ with right:
                       margin=dict(t=50, b=10),
                       hovermode="x unified", legend=dict(orientation="h"))
     st.plotly_chart(fig, width="stretch", theme=None)
-    n_vol = int(volatile.sum())
-    st.caption(f"**In this view:** the model caught {int((flagged & volatile).sum())} of {n_vol} "
-               f"days that led into a volatile week, missed {int((~flagged & volatile).sum())}, and "
-               f"raised {int((flagged & ~volatile).sum())} false alarms. "
-               "Correct calls of a normal week aren't marked (they're most days).")
+    def tally(part):
+        f, v = flagged[part], volatile[part]
+        return (f"caught {int((f & v).sum())} of {int(v.sum())} days that led into a volatile week, "
+                f"missed {int((~f & v).sum())}, and raised {int((f & ~v).sum())} false alarms")
+    lines = [f"**2025 test (out-of-sample):** {tally(is_test)}."]
+    if show_train and (~is_test).any():
+        lines.append(f"**2021–2024 (cross-validated, faded ticks):** {tally(~is_test)}. These "
+                     f"predictions also chose the model's settings and the {threshold:.0%} threshold, so they "
+                     "run a little optimistic; 2025 is the honest score.")
+    st.caption("  \n".join(lines) + "  \nCorrect calls of a normal week aren't marked (they're most days).")
     st.caption("Orange area: the model's daily probability of a high-volatility week. "
                "Dotted line: the warning threshold; days above it are flagged High. "
                "Ticks along the top: green = caught, red = missed, amber = false alarm. "
