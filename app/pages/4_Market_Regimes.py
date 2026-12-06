@@ -8,7 +8,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from components import loaders
+from components import loaders, theme
 from components.sidebar import setup
 from config import ASSET_NAMES
 
@@ -27,6 +27,9 @@ st.caption("Regimes come from K-means clustering on PCA components. The scaler, 
            "K-means are fit on 2021–2024 only and then applied to 2025, so 2025 regimes "
            "use nothing from the test period. Assets covered: "
            + ", ".join(a.upper() for a in covered) + ".")
+st.caption("We also tested the regimes as extra inputs to the risk model. They didn't improve "
+           "it, because they're built from the same on-chain data the model already uses. So "
+           "treat this page as a description of the market, not a driver of the forecast.")
 
 r = regimes[regimes["asset"] == asset].sort_values("date")
 if r.empty:
@@ -47,7 +50,8 @@ else:
             part = df[df["regime_name"] == name]
             fig.add_trace(go.Scatter(x=part["date"], y=part["close"], mode="markers",
                                      name=labels[name], marker=dict(size=4, color=color)))
-        fig.update_layout(title="Price colored by regime", height=380, yaxis_type="log",
+        fig.update_yaxes(type="log", **theme.log_ticks(df["close"]))
+        fig.update_layout(title="Price colored by regime", height=380,
                           margin=dict(t=50, b=10), legend=dict(orientation="h"))
         st.plotly_chart(fig, width="stretch", theme=None)
 

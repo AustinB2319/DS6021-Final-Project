@@ -70,5 +70,4 @@ REGIME_COLORS = {"calm": "#a1a1aa", "normal": "#52525b", "stressed": "#ea580c"}
 REGIME_RAMP = ["#a1a1aa", "#52525b", "#71717a", "#3f3f46", "#d4d4d8"]
 FEATURE_SET_NAMES = {"market": "Market only", "market_onchain": "Market + on-chain"}
 MODEL_NAMES = {"baseline": "Naive baseline", "logistic": "Logistic regression",
-               "knn": "KNN", "tree": "Classification tree", "ensemble": "Tree ensemble",
-               "har": "HAR time series"}
+               "tree": "Classification tree", "har": "HAR time series"}

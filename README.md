@@ -1,6 +1,3 @@
-# DS6021-Final-Project
-Final Project for DS 6021
-
 # CryptoLens
  
 **Predicting 7-day cryptocurrency volatility risk and market regimes, with transparent "DataFacts" behind every prediction.**
@@ -10,8 +7,6 @@ DS 6021: Introduction to Predictive Modeling · Final Project · Group [#]
 **Live app:** https://cryptolens-ds6021-dngt49c9gwjjcvhiezyzfy.streamlit.app/
 
 **Slides:** [`docs/slides.pdf`](docs/slides.pdf)
- 
-> 🚧 **Draft.** Sections marked `TODO` get filled in as each phase wraps up. See the project timeline for owners and dates.
  
 ---
  
@@ -83,6 +78,7 @@ Secondary question: can clustering and dimensionality reduction (K-means, PCA) f
 **Coverage:** Binance and Coin Metrics have no gaps for the three coins over 2021–2025. The Fear & Greed Index is missing one day (2024-10-26), which is filled with the previous day's value. Coin Metrics has no free on-chain data for SOL, which is why SOL was dropped.
  
 Raw and cleaned data are saved in `data/raw/` and `data/processed/`:
+- `data/raw/binance/BTCUSDT_1d_raw.csv`, `ETHUSDT_1d_raw.csv`, `XRPUSDT_1d_raw.csv`: daily Binance candles.
 - `data/raw/coinmetrics/coinmetrics_raw.csv`: on-chain pull used for the regimes.
 - `data/raw/coinmetrics/coinmetrics_raw_with_mvrv.csv`: the same metrics plus MVRV, used for the predictive models.
 - `data/raw/fear_greed/fear_greed_raw.csv`: Fear & Greed history.
@@ -90,9 +86,10 @@ Raw and cleaned data are saved in `data/raw/` and `data/processed/`:
 ## Repository structure
  
 ```
-cryptolens/
+DS6021-Final-Project/
 ├── app/                          # Streamlit app
 │   ├── Home.py                   # entry point
+│   ├── assets/                   # logo and 30-second trailer
 │   ├── pages/                    # Asset Explorer, Risk Forecast, Model Comparison, Market Regimes
 │   └── components/               # DataFacts panel, data loaders, theme, sidebar
 ├── notebooks/
@@ -116,6 +113,7 @@ cryptolens/
 ├── models/                       # fitted models (.joblib), metrics.json, experiment_log.csv, results_summary.csv
 ├── mock/                         # simulated data the app falls back to until real files exist
 ├── scripts/make_mock_data.py     # builds the mock data
+├── ai/logs/                      # generative-AI usage logs, one per team member
 ├── DATA_CONTRACT.md              # file formats each team member hands off
 ├── requirements.txt
 └── README.md
@@ -132,8 +130,8 @@ cryptolens/
 **Requirements:** Python 3.11+
  
 ```bash
-git clone [repo URL]
-cd cryptolens
+git clone https://github.com/AustinB2319/DS6021-Final-Project.git
+cd DS6021-Final-Project
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -208,15 +206,17 @@ All experiments are logged in [`models/experiment_log.csv`](models/experiment_lo
  
 Built with **Streamlit** and deployed on **Streamlit Community Cloud**. The app reads precomputed predictions; it doesn't retrain models live.
  
-Pick an asset to see:
- 
-1. **Current market regime** from K-means clustering
-2. **Predicted 7-day volatility risk** with the predicted probability
-3. **Historical trends** and key indicators
-4. **Model comparison**: market-only vs. market + on-chain
-5. **Regulatory/event context** overlaid on the price history
-6. **DataFacts panel**: sources, data freshness, variables, model type, validation metrics, missing-data warnings, limitations
-<!-- TODO (Austin): screenshots once app v1 is up -->
+Pick an asset (BTC, ETH or XRP) in the sidebar; it carries across every page.
+
+| Page | What it shows |
+|---|---|
+| **Home** | The bottom-line result, a 30-second trailer, and a snapshot of the asset: last price, current 7-day risk call and current regime |
+| **Asset Explorer** | Price and volatility history for any date range |
+| **Risk Forecast** | The model's 7-day risk call for any day since 2021, what actually happened, and a **DataFacts** panel (sources, variables, model, validation metrics, limitations) |
+| **Model Comparison** | Every model, market-only vs. market + on-chain, against the naive baseline; a threshold slider with a live confusion matrix and ROC curves |
+| **Market Regimes** | The K-means regimes over time, the assets in PCA space, variance explained, and what each regime looks like |
+
+Predictions shown for 2021–2024 come from the cross-validation folds and 2025 predictions come from the final test, so every prediction in the app is out-of-sample.
  
 ## Results
  
@@ -253,22 +253,26 @@ All results are on the **2025 test set** (BTC, ETH, XRP).
 2. **The useful on-chain signals are MVRV and unusual network activity.** MVRV is how far price is above what holders paid: high MVRV means holders sit on big profits, and turbulence becomes more likely. Week-to-week changes in on-chain counts add nothing.
 3. **Fear & Greed sentiment was tested and dropped.** Adding it to logistic regression slightly *lowered* 2025 ROC-AUC (0.702 → 0.690 with on-chain; 0.672 → 0.669 without). The index is largely built from price volatility, momentum and volume, which the market features already capture.
 4. **Simple linear models win.** HAR beat ARIMA and exponential smoothing; logistic regression beat the classification tree, whose sharp rules didn't carry over to 2025. Risk builds up from many small signals, which linear models add together well.
-5. **Volatility is predictable even though price direction isn't.** Daily returns show no useful autocorrelation, but the size of daily moves is strongly persistent. That's why CryptoLens predicts risk, not price.
+5. **The regimes describe the market but don't improve the forecast.** We added the regime label and the four PCA components to the final logistic regression. 2025 ROC-AUC stayed at about 0.70 (0.700 with the label, 0.697 with the components). That makes sense: the regimes are built from the same on-chain features the model already uses. So we keep them in the app as a description of the market, not as a model input (Section 7 of `02_modeling.ipynb`).
+6. **Volatility is predictable even though price direction isn't.** Daily returns show no useful autocorrelation, but the size of daily moves is strongly persistent. That's why CryptoLens predicts risk, not price.
 
 Full analysis: `notebooks/01_data_pipeline.ipynb` (data and features) and `notebooks/02_modeling.ipynb` (models, diagnostics, and the export of `predictions.csv`, `metrics.json` and `experiment_log.csv`).
  
 ## Use of generative AI
- 
-Per the course policy, we document all generative-AI use:
- 
-- **Full write-up:** [`docs/AI_USAGE.md`](docs/AI_USAGE.md): which tools we used, for what, and how we checked the output
-- **AI-generated code** is flagged in the source with a comment block:
+
+Per the course policy, we document all generative-AI use. Each team member who used AI keeps a log in
+[`ai/logs/`](ai/logs/) saying which tool they used, what it helped with, and how they checked the output:
+
+- [`ai/logs/austin.md`](ai/logs/austin.md): app, data contract, mock data, integration and the regimes test
+- [`ai/logs/diego.md`](ai/logs/diego.md): data pipeline and models
+
+AI-written code in the notebooks and scripts is flagged at the top of the cell or block:
 ```python
-  # [AI-GENERATED] Tool: <tool> | Prompt: ai/prompts/<file> | Reviewed by: <name>
-  # Validation: <how we tested it>
+# [AI-GENERATED] Tool: <tool> | Log: ai/logs/<name>.md | Reviewed by: <name>
 ```
-- **Prompts** are versioned in [`ai/prompts/`](ai/prompts/) (e.g., `app_layout_v1.md`, `app_layout_v2.md`)
-- **CLAUDE.md / skills** used for the project are in [`ai/`](ai/)
+The app (`app/`) and `src/unsupervised/regimes.py` were written with Claude and reviewed by Austin; they aren't
+flagged line by line, and `ai/logs/austin.md` describes that work.
+
 ## Limitations
  
 - Crypto markets change structurally (ETFs, regulation, exchange collapses), so patterns from 2021–2024 may not hold going forward.
@@ -276,7 +280,7 @@ Per the course policy, we document all generative-AI use:
 - Daily data only: each week's realized volatility is estimated from 7 daily returns, so the target is noisy.
 - Free on-chain data only. SOL has none (so it was dropped), and richer metrics such as exchange flows aren't available for every chain.
 - Binance prices reflect a single exchange.
-- **This project is for educational purposes and is not financial advice.**
+- **Disclaimer:** this project doesn't encourage buying any cryptocurrency or investing at all. It's the work of a UVA MSDS Machine Learning I student group, not a financial advisor. Talk to a financial advisor and do your own research before investing.
 ---
  
 *Data attribution: Coin Metrics Community Data (CC BY-NC 4.0), Alternative.me Fear & Greed Index, Binance Public Data.*

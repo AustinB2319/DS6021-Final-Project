@@ -36,7 +36,8 @@ METRIC_LABELS = {"ROC-AUC": "ROC-AUC", "F1": "F1", "RECALL": "Recall", "PRECISIO
 metric = st.radio("Metric", list(METRIC_LABELS), horizontal=True, format_func=METRIC_LABELS.get)
 col = f"{metric} (test)"
 fig = px.bar(table, x="Model", y=col, color="Feature set", barmode="group", text_auto=".2f",
-             category_orders={"Model": [MODEL_NAMES[k] for k in MODEL_NAMES]},
+             category_orders={"Model": [MODEL_NAMES[k] for k in MODEL_NAMES
+                                       if k in {e["model"] for e in metrics["models"]}]},
              title=f"{METRIC_LABELS[metric]} on the 2025 test set",
              color_discrete_map={"Market only": "#a1a1aa", "Market + on-chain": "#ea580c"})
 fig.update_layout(height=400, yaxis_range=[0, 1], margin=dict(t=50, b=10),
