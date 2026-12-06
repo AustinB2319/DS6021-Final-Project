@@ -1,7 +1,5 @@
 """CryptoLens home page. Run from the repo root:  streamlit run app/Home.py"""
 
-from pathlib import Path
-
 import streamlit as st
 
 from components import loaders
@@ -61,12 +59,6 @@ if metrics is not None:
             <div class="cl-stat"><div class="k">Models compared</div><div class="v">{n_models}</div></div>
           </div>
         </div>""")
-
-# ---- 30-second trailer ------------------------------------------------------
-TRAILER = Path(__file__).parent / "assets" / "cryptolens_trailer.mp4"
-if TRAILER.exists():
-    with st.expander("▶ Watch: CryptoLens in 30 seconds", expanded=True):
-        st.video(str(TRAILER))
 
 st.subheader(f"Snapshot: {ASSET_NAMES[asset]}")
 c1, c2, c3 = st.columns(3)

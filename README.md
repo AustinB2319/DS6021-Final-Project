@@ -89,7 +89,7 @@ Raw and cleaned data are saved in `data/raw/` and `data/processed/`:
 DS6021-Final-Project/
 ├── app/                          # Streamlit app
 │   ├── Home.py                   # entry point
-│   ├── assets/                   # logo and 30-second trailer
+│   ├── assets/                   # logo images
 │   ├── pages/                    # Asset Explorer, Risk Forecast, Model Comparison, Market Regimes
 │   └── components/               # DataFacts panel, data loaders, theme, sidebar
 ├── notebooks/
@@ -210,7 +210,7 @@ Pick an asset (BTC, ETH or XRP) in the sidebar; it carries across every page.
 
 | Page | What it shows |
 |---|---|
-| **Home** | The bottom-line result, a 30-second trailer, and a snapshot of the asset: last price, current 7-day risk call and current regime |
+| **Home** | The bottom-line result and a snapshot of the asset: last price, current 7-day risk call and current regime |
 | **Asset Explorer** | Price and volatility history for any date range |
 | **Risk Forecast** | The model's 7-day risk call for any day since 2021, what actually happened, and a **DataFacts** panel (sources, variables, model, validation metrics, limitations) |
 | **Model Comparison** | Every model, market-only vs. market + on-chain, against the naive baseline; a threshold slider with a live confusion matrix and ROC curves |
