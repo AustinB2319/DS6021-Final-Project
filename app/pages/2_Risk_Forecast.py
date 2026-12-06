@@ -34,8 +34,16 @@ test_dates = p.loc[p["split"] == "test", "date"]
 test_start_day = test_dates.min().date() if len(test_dates) else first_day
 
 # ---- choose the day to show ------------------------------------------------
+def pick_from_chart():
+    """Clicking a day on the chart switches to "Pick a date" and selects that day."""
+    points = st.session_state["rf_chart"].selection.points
+    if points:
+        st.session_state["rf_date"] = pd.Timestamp(points[0]["x"]).date()
+        st.session_state["rf_mode"] = "Pick a date"
+
+
 st.html('<div class="cl-eyebrow">Choose a day</div>')
-mode = st.radio("Show", ["Latest forecast", "Pick a date"],
+mode = st.radio("Show", ["Latest forecast", "Pick a date"], key="rf_mode",
                 horizontal=True, label_visibility="collapsed")
 show_train = st.toggle(
     "Include training period (2021–2024)", value=False, key="show_train",
@@ -44,10 +52,15 @@ show_train = st.toggle(
          "cross-validation.")
 lo = first_day if show_train else test_start_day
 
+# Keep the picked day inside the range on offer (e.g. after turning the training period off)
+if not lo <= st.session_state.get("rf_date", last_day) <= last_day:
+    st.session_state["rf_date"] = last_day
+st.session_state.setdefault("rf_date", last_day)
+
 chosen = last_day
 if mode == "Pick a date":
-    chosen = st.date_input("Date", value=last_day, min_value=lo, max_value=last_day,
-                           help="See what the model predicted on any available day.")
+    chosen = st.date_input("Date", key="rf_date", min_value=lo, max_value=last_day,
+                           help="Or click any day on the chart.")
 
 row = p[p["date"].dt.date <= chosen].iloc[-1]
 prob = row["prob_high_vol"]
@@ -104,8 +117,11 @@ with right:
     test_start = p.loc[p["split"] == "test", "date"].min()
     shown = p if show_train else p[p["split"] == "test"]        # the toggle sets the chart's span
     fig = go.Figure()
+    # Near-invisible markers make every day clickable (clicks only register on markers)
+    KEEP = dict(selected=dict(marker=dict(opacity=0.01)), unselected=dict(marker=dict(opacity=0.01)))
     fig.add_trace(go.Scatter(x=shown["date"], y=shown["prob_high_vol"], name="Predicted probability",
-                             line=dict(width=1.2, color="#ea580c"),
+                             mode="lines+markers", marker=dict(size=6, color="#ea580c", opacity=0.01),
+                             **KEEP, line=dict(width=1.2, color="#ea580c"),
                              fill="tozeroy", fillcolor="rgba(234,88,12,0.10)"))
     # Was each day's call right? One row of ticks per kind of outcome, above the chart
     known = shown[shown["actual"].notna()]
@@ -122,7 +138,8 @@ with right:
                 continue
             fig.add_trace(go.Scatter(x=days, y=[y] * len(days), mode="markers", name=name,
                                      legendgroup=name, showlegend=bool(opacity == 1.0 or not is_test.any()),
-                                     opacity=opacity,
+                                     opacity=opacity, selected=dict(marker=dict(opacity=1)),
+                                     unselected=dict(marker=dict(opacity=1)),
                                      marker=dict(symbol="line-ns-open", size=9, color=color,
                                                  line=dict(width=2, color=color)),
                                      hovertemplate=label + "<extra></extra>"))
@@ -135,6 +152,7 @@ with right:
                       annotation_font_color="#71717a")
     fig.add_vline(x=row["date"], line_color="#18181b", line_width=1.5)
     fig.add_trace(go.Scatter(x=[row["date"]], y=[prob], mode="markers", name="Selected day",
+                             selected=dict(marker=dict(opacity=1)), unselected=dict(marker=dict(opacity=1)),
                              marker=dict(size=11, color="#ea580c",
                                          line=dict(width=2, color="#18181b"))))
     pad = pd.Timedelta(days=5)
@@ -142,8 +160,9 @@ with right:
                       xaxis=dict(range=[shown["date"].min() - pad, shown["date"].max() + pad]),
                       yaxis=dict(range=[0, 1.2], tickformat=".0%", tickvals=[0, .2, .4, .6, .8, 1]),
                       margin=dict(t=50, b=10),
-                      hovermode="x unified", legend=dict(orientation="h"))
-    st.plotly_chart(fig, width="stretch", theme=None)
+                      hovermode="x unified", legend=dict(orientation="h"), clickmode="event+select")
+    st.plotly_chart(fig, width="stretch", theme=None, key="rf_chart",
+                    on_select=pick_from_chart, selection_mode="points")
     def tally(part):
         f, v = flagged[part], volatile[part]
         return (f"caught {int((f & v).sum())} of {int(v.sum())} days that led into a volatile week, "
@@ -157,7 +176,7 @@ with right:
     st.caption("Orange area: the model's daily probability of a high-volatility week. "
                "Dotted line: the warning threshold; days above it are flagged High. "
                "Ticks along the top: green = caught, red = missed, amber = false alarm. "
-               "Drag on the chart to zoom; double-click to reset.")
+               "**Click any day on the chart to see that day's forecast.**")
 
     dl = p[["date", "asset", "split", "model", "feature_set", "prob_high_vol", "pred", "actual"]]
     st.download_button("Download this asset's predictions (CSV)",
