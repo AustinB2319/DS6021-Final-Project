@@ -44,10 +44,6 @@ fig.update_layout(height=400, yaxis_range=[0, 1], margin=dict(t=50, b=10),
                   legend=dict(orientation="h", y=-0.15))
 st.plotly_chart(fig, width="stretch", theme=None)
 
-st.caption("The market + on-chain models cover BTC, ETH and XRP only; free on-chain data "
-           "doesn't exist for SOL. Compare the two feature sets on the same assets "
-           "before drawing conclusions.")
-
 st.dataframe(table.sort_values(["Model", "Feature set"]), hide_index=True, width="stretch")
 st.download_button("Download model scores (CSV)", table.to_csv(index=False),
                    file_name="cryptolens_model_scores.csv", mime="text/csv")

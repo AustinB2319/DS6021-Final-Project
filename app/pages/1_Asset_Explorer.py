@@ -1,4 +1,4 @@
-"""Price and volatility history, with regulatory and market events overlaid."""
+"""Price and volatility history for any date range."""
 
 import plotly.graph_objects as go
 import streamlit as st
@@ -9,7 +9,7 @@ from config import ASSET_NAMES
 
 asset = setup("Asset Explorer", icon="📈")
 
-master, feats, events = loaders.master(), loaders.features(), loaders.events()
+master, feats = loaders.master(), loaders.features()
 if master is None:
     loaders.missing_notice("master.csv", "Imaan")
     st.stop()
@@ -21,18 +21,9 @@ start, end = st.slider("Date range", min_value=m["date"].min().date(),
                        value=(m["date"].min().date(), m["date"].max().date()))
 m = m[(m["date"].dt.date >= start) & (m["date"].dt.date <= end)]
 
-# ---- price with event markers
+# ---- price
 fig = go.Figure(go.Scatter(x=m["date"], y=m["close"], mode="lines", name="Close",
                            line=dict(width=1.5, color="#3f3f46")))
-if events is not None:
-    ev = events[events["asset"].isin([asset, "all"])
-                & (events["date"].dt.date >= start) & (events["date"].dt.date <= end)]
-    ev = ev.merge(m[["date", "close"]], on="date", how="inner")
-    fig.add_trace(go.Scatter(
-        x=ev["date"], y=ev["close"], mode="markers", name="Event",
-        marker=dict(symbol="diamond", size=11, color="#ea580c", line=dict(width=1.5, color="#ffffff")),
-        customdata=ev[["title", "event_type"]],
-        hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]}<br>%{x|%b %d, %Y}<extra></extra>"))
 log_scale = st.toggle("Log scale", value=True)
 if log_scale and len(m):
     fig.update_yaxes(type="log", **theme.log_ticks(m["close"]))
@@ -54,16 +45,6 @@ if feats is not None:
     st.plotly_chart(vol, width="stretch", theme=None)
 else:
     loaders.missing_notice("features.csv", "Aeden")
-
-# ---- event table
-if events is not None:
-    with st.expander("Events in this period"):
-        ev = events[events["asset"].isin([asset, "all"])
-                    & (events["date"].dt.date >= start) & (events["date"].dt.date <= end)]
-        st.dataframe(ev[["date", "title", "event_type", "jurisdiction", "source_url"]],
-                     hide_index=True, width="stretch",
-                     column_config={"date": st.column_config.DateColumn("Date"),
-                                    "source_url": st.column_config.LinkColumn("Source")})
 
 # ---- download the data behind these charts
 out = m[["date", "asset", "open", "high", "low", "close", "volume"]].copy()

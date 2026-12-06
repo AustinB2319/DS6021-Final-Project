@@ -1,5 +1,11 @@
 # CryptoLens Data Contract
 
+> **Final status (Dec 6, 2026):** this was our planning contract, written before the data existed. Three things changed
+> along the way: **SOL was dropped** (no free on-chain data), **`events.csv` wasn't built**, and the final models are
+> the naive baseline, logistic regression, classification tree and HAR (no KNN or ensemble). The pipeline's file
+> names also differ (`cryptolens_master_clean.csv`, `cryptolens_features.csv`); the app accepts both. The README
+> describes the final project.
+
 This file defines **every file each team member hands off**: where it goes, when it's due, and exactly what columns it contains. The app, the models and the slides all depend on these files, so if your output matches this spec, everything downstream just works.
 
 > **Changing the contract:** if you need to add, rename or drop a column, post it in the group chat and update this file in the same pull request. Don't change a schema silently. Someone downstream is reading that column.
@@ -307,3 +313,4 @@ def check_contract(path, required_cols):
 | Date | Change | By |
 |---|---|---|
 | 2026-11-08 | Initial contract. SOL marked as no on-chain data. | Austin |
+| 2026-12-06 | Final status note: SOL dropped, no events.csv, final model list. | Austin |

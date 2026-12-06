@@ -76,8 +76,6 @@ def pca_variance():
 def predictions():
     return _csv("data/processed/predictions.csv")
 
-def events():
-    return _csv("data/external/events.csv")
 
 
 @st.cache_data
