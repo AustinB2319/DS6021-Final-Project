@@ -1,6 +1,6 @@
 """
 The final model's 7-day volatility risk call, with its DataFacts panel.
-Users can look up any day (or jump to a market event) to see what the model
+Users can look up any day to see what the model
 predicted and what actually happened the following week.
 """
 
@@ -35,7 +35,7 @@ test_start_day = test_dates.min().date() if len(test_dates) else first_day
 
 # ---- choose the day to show ------------------------------------------------
 st.html('<div class="cl-eyebrow">Choose a day</div>')
-mode = st.radio("Show", ["Latest forecast", "Pick a date", "Jump to a market event"],
+mode = st.radio("Show", ["Latest forecast", "Pick a date"],
                 horizontal=True, label_visibility="collapsed")
 show_train = st.toggle(
     "Include training period (2021–2024)", value=False, key="show_train",
@@ -47,23 +47,6 @@ chosen = last_day
 if mode == "Pick a date":
     chosen = st.date_input("Date", value=last_day, min_value=lo, max_value=last_day,
                            help="See what the model predicted on any available day.")
-elif mode == "Jump to a market event":
-    events = loaders.events()
-    # Forecast from the day BEFORE each event, so it only uses information available then
-    ev = (events[events["asset"].isin([asset, "all"])
-                 & (events["date"] - pd.Timedelta(days=1)).dt.date.between(lo, last_day)]
-          .sort_values("date") if events is not None else pd.DataFrame())
-    if events is None:
-        st.info("No market events yet. They'll appear here once `events.csv` is added to the repo.")
-    elif ev.empty:
-        st.info("No events in this period for this asset. Turn on the training period above "
-                "to include 2021–2024." if not show_train else "No events for this asset.")
-    else:
-        label = st.selectbox("Event", ev.index, key="event_pick",
-                             format_func=lambda i: f"{ev.at[i, 'date']:%b %d, %Y} · {ev.at[i, 'title']}")
-        chosen = (ev.at[label, "date"] - pd.Timedelta(days=1)).date()
-        st.caption("Shows the forecast from the day before the event, using only data "
-                   "available then: did the model see the volatile week coming?")
 
 row = p[p["date"].dt.date <= chosen].iloc[-1]
 prob = row["prob_high_vol"]

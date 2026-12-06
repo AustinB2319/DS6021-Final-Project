@@ -19,7 +19,6 @@ DATA_MODE = {"1": "mock", "0": "real"}.get(os.getenv("CRYPTOLENS_MOCK", ""), "au
 CONTRACT_FILES = {
     "data/processed/master.csv": "price data",
     "data/processed/features.csv": "features",
-    "data/external/events.csv": "events",
     "data/processed/regimes.csv": "regimes",
     "data/processed/regime_profiles.csv": "regimes",
     "data/processed/pca_explained_variance.csv": "regimes",
@@ -43,9 +42,6 @@ def resolve(rel):
                 return REPO / candidate, "real"
     mock = MOCK_ROOT / rel
     if DATA_MODE != "real" and mock.exists():
-        # Mock events are labeled "[MOCK]"; never draw them on real price charts
-        if rel == "data/external/events.csv" and resolve("data/processed/master.csv")[1] == "real":
-            return None, None
         return mock, "mock"
     return None, None
 

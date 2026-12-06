@@ -1,6 +1,6 @@
 """
 CryptoLens look: black and graphite surfaces, gray text, one orange accent.
-Orange is reserved for what matters (high risk, stressed regime, events,
+Orange is reserved for what matters (high risk, elevated regime,
 the selected model) so it always means "look here".
 """
 

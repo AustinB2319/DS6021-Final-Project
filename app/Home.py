@@ -61,13 +61,17 @@ if metrics is not None:
         </div>""")
 
 st.subheader(f"Snapshot: {ASSET_NAMES[asset]}")
+if master is not None:
+    as_of = master.loc[master["asset"] == asset, "date"].max()
+    st.caption(f"As of {as_of:%b %d, %Y}, the last day in our dataset. "
+               "These are not live prices.")
 c1, c2, c3 = st.columns(3)
 
 if master is not None:
     m = master[master["asset"] == asset].sort_values("date")
     last, prev = m.iloc[-1], m.iloc[-8]
     price = last["close"]
-    c1.metric("Last close (USDT)", f"{price:,.2f}" if price >= 1 else f"{price:.4f}",
+    c1.metric(f"Close on {last['date']:%b %d, %Y} (USDT)", f"{price:,.2f}" if price >= 1 else f"{price:.4f}",
               f"{last['close'] / prev['close'] - 1:+.1%} vs. 7 days ago")
 
 if preds is not None and metrics is not None:
@@ -77,21 +81,23 @@ if preds is not None and metrics is not None:
     p = p[p["feature_set"] == fs].sort_values("date")
     if len(p):
         prob = p.iloc[-1]["prob_high_vol"]
-        c2.metric("7-day volatility risk", "High" if prob >= loaders.threshold_for(final["model"], fs) else "Normal",
+        c2.metric(f"Risk for the week after {p.iloc[-1]['date']:%b %d}", "High" if prob >= loaders.threshold_for(final["model"], fs) else "Normal",
                   f"{prob:.0%} probability", delta_color="off")
 
 if regimes is not None:
     r = regimes[regimes["asset"] == asset].sort_values("date")
     if len(r):
-        c3.metric("Current market regime", loaders.regime_label(r.iloc[-1]["regime_name"]))
+        full = loaders.regime_label(r.iloc[-1]["regime_name"])        # e.g. "Lower on-chain activity"
+        c3.metric(f"On-chain regime · {r.iloc[-1]['date']:%b %d, %Y}", full.split(" on-chain")[0],
+                  help=f"{full}. See the Market Regimes page.")
     else:
-        c3.metric("Current market regime", "n/a",
+        c3.metric("Market regime", "n/a",
                   help="Regimes are built from on-chain data, which isn't available for this asset.")
 
 st.divider()
 st.markdown(
     "**Explore**\n"
-    "- **Asset Explorer**: price and volatility history with regulatory and market events\n"
+    "- **Asset Explorer**: price and volatility history for any date range\n"
     "- **Risk Forecast**: the model's 7-day risk call for any day since 2021, what actually "
     "happened, and its DataFacts\n"
     "- **Model Comparison**: market-only vs. market + on-chain against a naive baseline, "
