@@ -61,7 +61,7 @@ Secondary question: can clustering and dimensionality reduction (K-means, PCA) f
 | Shawn June | On-chain research & unsupervised learning (PCA, K-means regimes) |
 | Diego McGrath | Predictive modeling & evaluation |
 | Aeden Rask | Feature engineering & EDA |
-| Imaan Shakoor | Data engineering and primary PowerPoint contributer |
+| Imaan Shakoor | Data engineering and primary PowerPoint contributor |
  
 ## Data sources
  
@@ -92,6 +92,7 @@ DS6021-Final-Project/
 │   └── components/               # DataFacts panel, data loaders, theme, sidebar
 ├── notebooks/
 │   ├── 01_data_pipeline.ipynb    # download, clean, merge, engineer features + target
+│   ├── 01b_eda.ipynb             # exploratory data analysis of the features and target
 │   └── 02_modeling.ipynb         # time-series + classification models; exports the app's model files
 ├── src/unsupervised/
 │   ├── regimes.py                # PCA + K-means on-chain activity regimes (script)
@@ -147,6 +148,7 @@ Run the steps in order. Each notebook does *Run All* from top to bottom; paths a
 | Step | What to run | Output | Time |
 |---|---|---|---|
 | 1. Data + features | `notebooks/01_data_pipeline.ipynb` | Raw files in `data/raw/`; `cryptolens_master_clean.csv`, `cryptolens_features.csv`, `cryptolens_data_dictionary.csv` in `data/processed/` | ~1 min (first run downloads ~180 Binance zips) |
+| 1b. EDA (optional) | `notebooks/01b_eda.ipynb` | Charts and tables only; reads `cryptolens_features.csv` | seconds |
 | 2. Regimes | `python src/unsupervised/regimes.py --offline` | `regimes.csv`, `regime_profiles.csv`, `pca_*.csv` in `data/processed/` | seconds |
 | 3. Models | `notebooks/02_modeling.ipynb` | `data/processed/predictions.csv`; `models/metrics.json`, `models/experiment_log.csv`, `models/*.joblib` | ~1–2 min |
  
@@ -257,13 +259,14 @@ All results are on the **2025 test set** (BTC, ETH, XRP).
 5. **The regimes describe the market but don't improve the forecast.** We added the regime label and the four PCA components to the final logistic regression. 2025 ROC-AUC stayed at about 0.70 (0.700 with the label, 0.697 with the components). That makes sense: the regimes are built from the same on-chain features the model already uses. So we keep them in the app as a description of the market, not as a model input (Section 7 of `02_modeling.ipynb`).
 6. **Volatility is predictable even though price direction isn't.** Daily returns show no useful autocorrelation, but the size of daily moves is strongly persistent. That's why CryptoLens predicts risk, not price.
 
-Full analysis: `notebooks/01_data_pipeline.ipynb` (data and features) and `notebooks/02_modeling.ipynb` (models, diagnostics, and the export of `predictions.csv`, `metrics.json` and `experiment_log.csv`).
+Full analysis: `notebooks/01_data_pipeline.ipynb` (data and features), `notebooks/01b_eda.ipynb` (exploratory analysis: the target's distribution, volatility over time, categorical drivers, the leverage effect, feature correlations and multicollinearity, and a PCA preview) and `notebooks/02_modeling.ipynb` (models, diagnostics, and the export of `predictions.csv`, `metrics.json` and `experiment_log.csv`).
  
 ## Use of generative AI
 
 Per the course policy, we document all generative-AI use in [`docs/AI_USAGE.md`](docs/AI_USAGE.md): which tool
 each of us used, what it helped with, the decisions we made, and how we checked the output. It covers Austin (app,
 data contract, mock data, integration and the regimes test) and Diego (data pipeline and models).
+Aeden's EDA notebook was also written with Claude; its cells are flagged and were reviewed by Aeden.
 
 AI-written code in the notebooks and scripts is flagged at the top of the cell or block:
 ```python
