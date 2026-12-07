@@ -1,12 +1,7 @@
 # Use of generative AI: CryptoLens (Group 3)
 
-DS 6021 asks every team to document its generative-AI use. This file combines the AI logs of the two team members
-who used AI heavily: **Austin Blackburn** (app and integration) and **Diego McGrath** (data pipeline and models).
-Each section is written by that person, in the first person.
-
 ## At a glance
 
-| | Austin Blackburn | Diego McGrath |
 |---|---|---|
 | **Part** | Streamlit app, data contract, mock data, integration, regimes test | Data pipeline and predictive models |
 | **Tool** | Claude (Anthropic), through the Claude app with the repo folder connected | Claude (Anthropic), through Claude Code in VS Code |
@@ -107,28 +102,12 @@ so I reviewed every diff before it merged.
 - **Bug fixes I found while testing the live app:** the asset picker sometimes ignored a second click, XRP's
   log-scale price axis showed garbled labels below $1, and Model Comparison still listed two placeholder models
   (KNN, tree ensemble) we never built. Claude found the cause of each and fixed it.
-- **Risk Forecast improvements I asked for:**
-  - Clicking any day on the chart now selects it.
-  - Each call is marked as caught, missed or a false alarm.
-  - The training-period toggle now changes the chart.
-  - The warning threshold is labeled.
-  - When I asked whether showing hits for 2021–2024 was fair, Claude explained that those predictions are
-    cross-validated but were also used for tuning. So the page now fades them and reports them separately from
-    the 2025 test score.
 - **Cleanup:**
   - Dated the home-page snapshot (Dec 31, 2025), since the data isn't live.
   - Added a sidebar disclaimer.
   - Removed leftover features we didn't build (the event overlay, the "jump to a market event" option) and
     placeholder files.
   - Added a final-status note to the data contract.
-- **Presentation:** a 2-minute script for my app demo, simplified for a general audience, and a check of our
-  submission against the rubric.
-
-**Other**
-- **Git help:** switching and checking branches, previewing a teammate's branch, opening PRs, and why a local app
-  didn't show changes until it was restarted (and why the deployed app needed a reboot after one update).
-- **Reviewing Shawn's later branch:** Claude summarized his added random-forest forecasts and flagged that they
-  conflicted with Diego's results and were tuned on the test year. We decided to leave that work on his branch.
 
 ### How I checked the output
 - I ran the app locally after every change and clicked through each page before pushing.
