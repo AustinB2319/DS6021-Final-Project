@@ -4,7 +4,7 @@
 > along the way: **SOL was dropped** (no free on-chain data), **`events.csv` wasn't built**, and the final models are
 > the naive baseline, logistic regression, classification tree and HAR (no KNN or ensemble). The pipeline's file
 > names also differ (`cryptolens_master_clean.csv`, `cryptolens_features.csv`); the app accepts both. The README
-> describes the final project.
+> describes the final project. The individual AI logs were combined into `docs/AI_USAGE.md`.
 
 This file defines **every file each team member hands off**: where it goes, when it's due, and exactly what columns it contains. The app, the models and the slides all depend on these files, so if your output matches this spec, everything downstream just works.
 
