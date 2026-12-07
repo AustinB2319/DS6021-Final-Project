@@ -61,7 +61,7 @@ Secondary question: can clustering and dimensionality reduction (K-means, PCA) f
 | Shawn June | On-chain research & unsupervised learning (PCA, K-means regimes) |
 | Diego McGrath | Predictive modeling & evaluation |
 | Aeden Rask | Feature engineering & EDA |
-| Imaan Shakoor | Data engineering: pulling, cleaning, and merging datasets |
+| Imaan Shakoor | Data engineering and primary PowerPoint contributer |
  
 ## Data sources
  
