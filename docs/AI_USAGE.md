@@ -2,10 +2,9 @@
 
 ## At a glance
 
+| | Streamlit app, data contract, mock data, integration, regimes test|  Data pipeline and predictive models |
 |---|---|---|
-| **Part** | Streamlit app, data contract, mock data, integration, regimes test | Data pipeline and predictive models |
 | **Tool** | Claude (Anthropic), through the Claude app with the repo folder connected | Claude (Anthropic), through Claude Code in VS Code |
-| **Period** | Nov 4 – Dec 6, 2026 | Nov 30 – Dec 1, 2026 |
 | **What AI wrote** | Most of the app code, the mock data script, the regimes script port, Section 7 of the modeling notebook | Most of the code in both notebooks |
 | **How it was checked** | Ran the app locally after every change, compared app numbers with the model files, reviewed every PR diff | Reviewed every result, plus built-in checks: data completeness, no look-ahead, leakage-safe evaluation, baselines, reproducibility |
 
