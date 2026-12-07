@@ -2,11 +2,11 @@
  
 **Predicting 7-day cryptocurrency volatility risk and market regimes, with transparent "DataFacts" behind every prediction.**
  
-DS 6021: Introduction to Predictive Modeling · Final Project · Group [#]
+DS 6021: Introduction to Predictive Modeling · Final Project · Group 3
  
 **Live app:** https://cryptolens-ds6021-dngt49c9gwjjcvhiezyzfy.streamlit.app/
 
-**Slides:** [`docs/slides.pdf`](docs/slides.pdf)
+**Slides:** [`docs/slides.pdf`](docs/slides.pdf) · **AI usage:** [`docs/AI_USAGE.md`](docs/AI_USAGE.md)
  
 ---
  
@@ -57,13 +57,11 @@ Secondary question: can clustering and dimensionality reduction (K-means, PCA) f
  
 | Member | Role |
 |---|---|
-| Imaan [Last] | Data engineering: pulling, cleaning, and merging datasets |
-| Aeden [Last] | Feature engineering & EDA |
-| Diego [Last] | Predictive modeling & evaluation |
-| Shawn [Last] | On-chain research & unsupervised learning (PCA, K-means regimes) |
-| Austin [Last] | App development & integration |
- 
-<!-- TODO: reorder alphabetically by last name to match the title slide -->
+| Austin Blackburn | App development & integration |
+| Shawn June | On-chain research & unsupervised learning (PCA, K-means regimes) |
+| Diego McGrath | Predictive modeling & evaluation |
+| Aeden Rask | Feature engineering & EDA |
+| Imaan Shakoor | Data engineering: pulling, cleaning, and merging datasets |
  
 ## Data sources
  
@@ -113,7 +111,9 @@ DS6021-Final-Project/
 ├── models/                       # fitted models (.joblib), metrics.json, experiment_log.csv, results_summary.csv
 ├── mock/                         # simulated data the app falls back to until real files exist
 ├── scripts/make_mock_data.py     # builds the mock data
-├── ai/logs/                      # generative-AI usage logs, one per team member
+├── docs/
+│   ├── slides.pdf                # final presentation
+│   └── AI_USAGE.md               # how we used generative AI
 ├── DATA_CONTRACT.md              # file formats each team member hands off
 ├── requirements.txt
 └── README.md
@@ -210,13 +210,13 @@ Pick an asset (BTC, ETH or XRP) in the sidebar; it carries across every page.
 
 | Page | What it shows |
 |---|---|
-| **Home** | The bottom-line result and a snapshot of the asset: last price, current 7-day risk call and current regime |
-| **Asset Explorer** | Price and volatility history for any date range |
-| **Risk Forecast** | The model's 7-day risk call for any day since 2021, what actually happened, and a **DataFacts** panel (sources, variables, model, validation metrics, limitations) |
+| **Home** | The bottom-line result (all three coins, 2025 test) and a snapshot of the selected coin as of Dec 31, 2025: last close, next-week risk call and on-chain regime |
+| **Asset Explorer** | Price (log or linear scale) and 30-day realized volatility for any date range, with an optional 7-day line |
+| **Risk Forecast** | The final model's 7-day risk call for any day: click a day on the chart or pick a date. Shows what actually happened, marks every call as caught, missed or false alarm, and includes a **DataFacts** panel (sources, variables, model, validation metrics, limitations). 2025 is shown by default; a toggle adds the cross-validated 2021–2024 predictions, faded and scored separately |
 | **Model Comparison** | Every model, market-only vs. market + on-chain, against the naive baseline; a threshold slider with a live confusion matrix and ROC curves |
 | **Market Regimes** | The K-means regimes over time, the assets in PCA space, variance explained, and what each regime looks like |
 
-Predictions shown for 2021–2024 come from the cross-validation folds and 2025 predictions come from the final test, so every prediction in the app is out-of-sample.
+Predictions shown for 2021–2024 come from the cross-validation folds and 2025 predictions come from the final test, so every prediction in the app is out-of-sample. The 2021–2024 predictions were also used to tune the model and pick its 30% warning threshold, so the app labels 2025 as the honest score. A sidebar disclaimer notes the app is not financial advice.
  
 ## Results
  
@@ -250,6 +250,7 @@ All results are on the **2025 test set** (BTC, ETH, XRP).
    - It raises logistic regression's ROC-AUC by 0.03 and lowers HAR's forecast error by 1.6%.
    - In block-bootstrap resamples of 2025, the on-chain version wins 97% (logistic) and 88% (HAR) of the time: consistent, though modest in size.
    - The gain comes from XRP and ETH; BTC doesn't benefit.
+   - By coin, the final model's 2025 ROC-AUC is 0.87 for BTC, 0.68 for XRP and 0.51 for ETH; it caught 60%, 60% and 37% of their high-volatility days. ETH is close to a coin flip, and BTC had only 20 volatile days in 2025, so its score is less reliable. (The pooled 0.70 ranks all coin-days together, so it isn't the average of the three.)
 2. **The useful on-chain signals are MVRV and unusual network activity.** MVRV is how far price is above what holders paid: high MVRV means holders sit on big profits, and turbulence becomes more likely. Week-to-week changes in on-chain counts add nothing.
 3. **Fear & Greed sentiment was tested and dropped.** Adding it to logistic regression slightly *lowered* 2025 ROC-AUC (0.702 → 0.690 with on-chain; 0.672 → 0.669 without). The index is largely built from price volatility, momentum and volume, which the market features already capture.
 4. **Simple linear models win.** HAR beat ARIMA and exponential smoothing; logistic regression beat the classification tree, whose sharp rules didn't carry over to 2025. Risk builds up from many small signals, which linear models add together well.
@@ -260,23 +261,23 @@ Full analysis: `notebooks/01_data_pipeline.ipynb` (data and features) and `noteb
  
 ## Use of generative AI
 
-Per the course policy, we document all generative-AI use. Each team member who used AI keeps a log in
-[`ai/logs/`](ai/logs/) saying which tool they used, what it helped with, and how they checked the output:
-
-- [`ai/logs/austin.md`](ai/logs/austin.md): app, data contract, mock data, integration and the regimes test
-- [`ai/logs/diego.md`](ai/logs/diego.md): data pipeline and models
+Per the course policy, we document all generative-AI use in [`docs/AI_USAGE.md`](docs/AI_USAGE.md): which tool
+each of us used, what it helped with, the decisions we made, and how we checked the output. It covers Austin (app,
+data contract, mock data, integration and the regimes test) and Diego (data pipeline and models).
 
 AI-written code in the notebooks and scripts is flagged at the top of the cell or block:
 ```python
-# [AI-GENERATED] Tool: <tool> | Log: ai/logs/<name>.md | Reviewed by: <name>
+# [AI-GENERATED] Tool: <tool> | Log: docs/AI_USAGE.md | Reviewed by: <name>
 ```
 The app (`app/`) and `src/unsupervised/regimes.py` were written with Claude and reviewed by Austin; they aren't
-flagged line by line, and `ai/logs/austin.md` describes that work.
+flagged line by line, and `docs/AI_USAGE.md` describes that work.
 
 ## Limitations
  
 - Crypto markets change structurally (ETFs, regulation, exchange collapses), so patterns from 2021–2024 may not hold going forward.
 - Only one test year (2025), which was unusually calm for BTC (6% high-volatility weeks vs. 25% in training).
+- The final model is weak on ETH (2025 ROC-AUC 0.51), so its ETH warnings deserve little weight.
+- The app's data ends Dec 31, 2025; it shows historical forecasts, not live ones.
 - Daily data only: each week's realized volatility is estimated from 7 daily returns, so the target is noisy.
 - Free on-chain data only. SOL has none (so it was dropped), and richer metrics such as exchange flows aren't available for every chain.
 - Binance prices reflect a single exchange.

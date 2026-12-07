@@ -17,7 +17,7 @@ whose volatility switches between calm / normal / stressed states, so the
 target, regimes and model scores behave plausibly. Do not use any of it
 for analysis.
 
-# [AI-GENERATED] Tool: Claude | Log: ai/logs/austin.md (2026-11-09) | Reviewed by: Austin
+# [AI-GENERATED] Tool: Claude | Log: docs/AI_USAGE.md (2026-11-09) | Reviewed by: Austin
 # Validation: script runs end to end and every output passes check_contract()
 """
 
